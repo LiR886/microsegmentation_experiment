@@ -1,0 +1,5 @@
+id: 7a2a1b29-7b07-4d00-8a9b-000000000002
+name: EXP6 CH4 LAB T1046 h2 only
+description: Controlled, single-source TCP service discovery. Run ONLY with agent group experiment6-h2.
+atomic_ordering:
+  - 6d572cf6-c04f-4db5-a9d3-5045ba4b5a12

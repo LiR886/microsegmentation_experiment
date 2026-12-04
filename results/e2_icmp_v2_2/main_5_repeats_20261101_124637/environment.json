@@ -1,0 +1,14 @@
+{
+  "date_local": "2026-11-01T12:46:38",
+  "platform": "Linux lisa-82L5-00CPMX 7.0.0-38-generic #38-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 09:10:14 UTC 2026 x86_64 GNU/Linux",
+  "mininet": "2.3.0",
+  "openvswitch": "ovs-ofctl (Open vSwitch) 3.7.1",
+  "graph_telemetry": "OVS IPv4 ICMP echo-request pair counters",
+  "experiment_repeats": 5,
+  "scenario_order": [
+    "none",
+    "static",
+    "adaptive"
+  ],
+  "not_ransomware_infection": true
+}

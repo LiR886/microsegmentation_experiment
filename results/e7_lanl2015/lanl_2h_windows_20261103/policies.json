@@ -1,0 +1,430 @@
+[
+  {
+    "window": 1,
+    "mode": "none",
+    "pairs": [],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ]
+  },
+  {
+    "window": 1,
+    "mode": "static",
+    "pairs": [],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ]
+  },
+  {
+    "window": 1,
+    "mode": "heuristic",
+    "pairs": [],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": []
+  },
+  {
+    "window": 1,
+    "mode": "graph",
+    "pairs": [
+      [
+        "C17693",
+        "C13717"
+      ],
+      [
+        "C17693",
+        "C5074"
+      ]
+    ],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": []
+  },
+  {
+    "window": 1,
+    "mode": "context",
+    "pairs": [
+      [
+        "C13717",
+        "C1707"
+      ],
+      [
+        "C13717",
+        "C467"
+      ],
+      [
+        "C13717",
+        "C5030"
+      ],
+      [
+        "C13717",
+        "C528"
+      ],
+      [
+        "C13717",
+        "C612"
+      ],
+      [
+        "C13717",
+        "C706"
+      ],
+      [
+        "C5074",
+        "C1707"
+      ],
+      [
+        "C5074",
+        "C1973"
+      ],
+      [
+        "C5074",
+        "C706"
+      ]
+    ],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": []
+  },
+  {
+    "window": 2,
+    "mode": "none",
+    "pairs": [],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ]
+  },
+  {
+    "window": 2,
+    "mode": "static",
+    "pairs": [],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ]
+  },
+  {
+    "window": 2,
+    "mode": "heuristic",
+    "pairs": [],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": []
+  },
+  {
+    "window": 2,
+    "mode": "graph",
+    "pairs": [
+      [
+        "C17693",
+        "C13717"
+      ],
+      [
+        "C17693",
+        "C5074"
+      ]
+    ],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": []
+  },
+  {
+    "window": 2,
+    "mode": "context",
+    "pairs": [
+      [
+        "C13717",
+        "C1707"
+      ],
+      [
+        "C13717",
+        "C5030"
+      ],
+      [
+        "C13717",
+        "C612"
+      ],
+      [
+        "C13717",
+        "C706"
+      ],
+      [
+        "C5074",
+        "C1707"
+      ],
+      [
+        "C5074",
+        "C1973"
+      ],
+      [
+        "C5074",
+        "C706"
+      ]
+    ],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": []
+  },
+  {
+    "window": 3,
+    "mode": "none",
+    "pairs": [],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ]
+  },
+  {
+    "window": 3,
+    "mode": "static",
+    "pairs": [],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ]
+  },
+  {
+    "window": 3,
+    "mode": "heuristic",
+    "pairs": [],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": []
+  },
+  {
+    "window": 3,
+    "mode": "graph",
+    "pairs": [
+      [
+        "C17693",
+        "C5074"
+      ]
+    ],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": []
+  },
+  {
+    "window": 3,
+    "mode": "context",
+    "pairs": [
+      [
+        "C5074",
+        "C1707"
+      ],
+      [
+        "C5074",
+        "C1973"
+      ],
+      [
+        "C5074",
+        "C706"
+      ]
+    ],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": []
+  },
+  {
+    "window": 4,
+    "mode": "none",
+    "pairs": [],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ]
+  },
+  {
+    "window": 4,
+    "mode": "static",
+    "pairs": [],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ]
+  },
+  {
+    "window": 4,
+    "mode": "heuristic",
+    "pairs": [],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": []
+  },
+  {
+    "window": 4,
+    "mode": "graph",
+    "pairs": [
+      [
+        "C17693",
+        "C5074"
+      ]
+    ],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": []
+  },
+  {
+    "window": 4,
+    "mode": "context",
+    "pairs": [
+      [
+        "C5074",
+        "C1707"
+      ],
+      [
+        "C5074",
+        "C1973"
+      ],
+      [
+        "C5074",
+        "C706"
+      ]
+    ],
+    "paths_pre_sample": [
+      [
+        "C17693",
+        "C5074",
+        "C1707"
+      ]
+    ],
+    "paths_post_sample": []
+  }
+]

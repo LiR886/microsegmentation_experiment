@@ -1,0 +1,10 @@
+- id: 9133b3ec-c928-4588-b69c-d5ce7c15b6e1
+  name: LAB Network Service Discovery chain - three distinct source groups
+  description: |
+    Lab-only T1046 abilities. Each ability MUST be run on the matching
+    Sandcat group (h1, h2, h3) in three separate operations. Do not select
+    this profile against all agents in a single operation.
+  atomic_ordering:
+    - 6d572cf6-c04f-4db5-a9d3-5045ba4b5a11
+    - 6d572cf6-c04f-4db5-a9d3-5045ba4b5a12
+    - 6d572cf6-c04f-4db5-a9d3-5045ba4b5a13

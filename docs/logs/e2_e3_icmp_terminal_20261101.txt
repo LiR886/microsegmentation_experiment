@@ -1,0 +1,964 @@
+lisa@lisa-82L5-00CPMX:~/Desktop/microsegmentation_experiment_v2$ sudo mn -c
+*** Removing excess controllers/ofprotocols/ofdatapaths/pings/noxes
+killall controller ofprotocol ofdatapath ping nox_corelt-nox_core ovs-openflowd ovs-controllerovs-testcontroller udpbwtest mnexec ivs ryu-manager 2> /dev/null
+killall -9 controller ofprotocol ofdatapath ping nox_corelt-nox_core ovs-openflowd ovs-controllerovs-testcontroller udpbwtest mnexec ivs ryu-manager 2> /dev/null
+pkill -9 -f "sudo mnexec"
+*** Removing junk from /tmp
+rm -f /tmp/vconn* /tmp/vlogs* /tmp/*.out /tmp/*.log
+*** Removing old X11 tunnels
+*** Removing excess kernel datapaths
+ps ax | egrep -o 'dp[0-9]+' | sed 's/dp/nl:/'
+***  Removing OVS datapaths
+ovs-vsctl --timeout=1 list-br
+ovs-vsctl --timeout=1 list-br
+*** Removing all links of the pattern foo-ethX
+ip link show | egrep -o '([-_.[:alnum:]]+-eth[[:digit:]]+)'
+ip link show
+*** Killing stale mininet node processes
+pkill -9 -f mininet:
+*** Shutting down stale tunnels
+pkill -9 -f Tunnel=Ethernet
+pkill -9 -f .ssh/mn
+rm -f ~/.ssh/mn/*
+*** Cleanup complete.
+lisa@lisa-82L5-00CPMX:~/Desktop/microsegmentation_experiment_v2$ sudo python3 experiment.py --repeats 1
+Results directory: /home/lisa/Desktop/microsegmentation_experiment_v2/results/20261101_123328_466689
+
+=== REPEAT 1 | NONE ===
+Training with approved services...
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+Measured pc1 reachable hosts: 5/5; critical services: 2/2; legitimate services: 6/6
+Policy pairs: 0; OVS install time: 0.00 ms
+
+=== REPEAT 1 | STATIC ===
+Training with approved services...
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: BLOCKED
+  pc1 -> pc3: BLOCKED
+  pc1 -> database: REACHED
+Measured pc1 reachable hosts: 3/5; critical services: 2/2; legitimate services: 6/6
+Policy pairs: 3; OVS install time: 60.69 ms
+
+=== REPEAT 1 | ADAPTIVE ===
+Training with approved services...
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+Traceback (most recent call last):
+  File "/home/lisa/Desktop/microsegmentation_experiment_v2/experiment.py", line 350, in <module>
+    main()
+    ~~~~^^
+  File "/home/lisa/Desktop/microsegmentation_experiment_v2/experiment.py", line 314, in main
+    summary.append(run_mode(net, mode, repeat, folder,
+                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            connectivity, attempts, telemetry))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lisa/Desktop/microsegmentation_experiment_v2/experiment.py", line 192, in run_mode
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: Adaptive heuristic did NOT trigger. Inspect the monitor counters; this run must not be treated as a successful containment experiment.
+lisa@lisa-82L5-00CPMX:~/Desktop/microsegmentation_experiment_v2$ cd ~/Desktop
+
+unzip microsegmentation_experiment_v2_1.zip
+
+cd microsegmentation_experiment_v2_1
+Archive:  microsegmentation_experiment_v2_1.zip
+   creating: microsegmentation_experiment_v2_1/
+  inflating: microsegmentation_experiment_v2_1/RESEARCH_NOTES_UA.md  
+  inflating: microsegmentation_experiment_v2_1/graph_engine.py  
+  inflating: microsegmentation_experiment_v2_1/README.md  
+   creating: microsegmentation_experiment_v2_1/tests/
+  inflating: microsegmentation_experiment_v2_1/tests/test_graph_engine.py  
+  inflating: microsegmentation_experiment_v2_1/experiment.py  
+  inflating: microsegmentation_experiment_v2_1/FIX_UA.md  
+lisa@lisa-82L5-00CPMX:~/Desktop/microsegmentation_experiment_v2_1$ python3 -m unittest discover -s tests -v
+test_expected_new_edges_trigger_pc1 (test_graph_engine.GraphTests.test_expected_new_edges_trigger_pc1) ... ok
+test_legitimate_flows_do_not_trigger (test_graph_engine.GraphTests.test_legitimate_flows_do_not_trigger) ... ok
+test_monitoring_graph_only_contains_nonzero_requests (test_graph_engine.GraphTests.test_monitoring_graph_only_contains_nonzero_requests) ... ok
+test_static_policy_is_fixed_workstation_pairs (test_graph_engine.GraphTests.test_static_policy_is_fixed_workstation_pairs) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+lisa@lisa-82L5-00CPMX:~/Desktop/microsegmentation_experiment_v2_1$ sudo mn -c
+sudo python3 experiment.py --repeats 1
+*** Removing excess controllers/ofprotocols/ofdatapaths/pings/noxes
+killall controller ofprotocol ofdatapath ping nox_corelt-nox_core ovs-openflowd ovs-controllerovs-testcontroller udpbwtest mnexec ivs ryu-manager 2> /dev/null
+killall -9 controller ofprotocol ofdatapath ping nox_corelt-nox_core ovs-openflowd ovs-controllerovs-testcontroller udpbwtest mnexec ivs ryu-manager 2> /dev/null
+pkill -9 -f "sudo mnexec"
+*** Removing junk from /tmp
+rm -f /tmp/vconn* /tmp/vlogs* /tmp/*.out /tmp/*.log
+*** Removing old X11 tunnels
+*** Removing excess kernel datapaths
+ps ax | egrep -o 'dp[0-9]+' | sed 's/dp/nl:/'
+***  Removing OVS datapaths
+ovs-vsctl --timeout=1 list-br
+ovs-vsctl --timeout=1 list-br
+*** Removing all links of the pattern foo-ethX
+ip link show | egrep -o '([-_.[:alnum:]]+-eth[[:digit:]]+)'
+ip link show
+*** Killing stale mininet node processes
+pkill -9 -f mininet:
+*** Shutting down stale tunnels
+pkill -9 -f Tunnel=Ethernet
+pkill -9 -f .ssh/mn
+rm -f ~/.ssh/mn/*
+*** Cleanup complete.
+Results directory: /home/lisa/Desktop/microsegmentation_experiment_v2_1/results/20261101_123917_103776
+
+=== REPEAT 1 | NONE ===
+Training with approved services...
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+Measured pc1 reachable hosts: 5/5; critical services: 2/2; legitimate services: 6/6
+Policy pairs: 0; OVS install time: 0.00 ms
+
+=== REPEAT 1 | STATIC ===
+Training with approved services...
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: BLOCKED
+  pc1 -> pc3: BLOCKED
+  pc1 -> database: REACHED
+Measured pc1 reachable hosts: 3/5; critical services: 2/2; legitimate services: 6/6
+Policy pairs: 3; OVS install time: 60.86 ms
+
+=== REPEAT 1 | ADAPTIVE ===
+Training with approved services...
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+Monitor: baseline -> observed (delta) for pc1:
+  pc1 -> pc2: 0 -> 1 (+1)
+  pc1 -> pc3: 0 -> 1 (+1)
+  pc1 -> fileserver: 0 -> 1 (+1)
+  pc1 -> database: 0 -> 1 (+1)
+  pc1 -> dns: 0 -> 1 (+1)
+New observed graph edges: [('pc1', 'database'), ('pc1', 'dns'), ('pc1', 'fileserver'), ('pc1', 'pc2'), ('pc1', 'pc3'), ('pc2', 'dns'), ('pc2', 'fileserver'), ('pc3', 'database'), ('pc3', 'dns')]
+Risk assessment: [('pc1', 7, True), ('pc2', 0, False), ('pc3', 0, False)]
+Graph-selected deny pairs: [('database', 'pc1'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+Measured pc1 reachable hosts: 2/5; critical services: 1/2; legitimate services: 6/6
+Policy pairs: 3; OVS install time: 65.21 ms
+
+=== COMPARISON (OBSERVED DIRECT ICMP REACHABILITY) ===
+Repeat 1  none      reachable=5/5 critical=2/2 legitimate=6/6
+Repeat 1  static    reachable=3/5 critical=2/2 legitimate=6/6
+Repeat 1  adaptive  reachable=2/5 critical=1/2 legitimate=6/6
+
+CSV, OVS flow dumps and GraphML are in: /home/lisa/Desktop/microsegmentation_experiment_v2_1/results/20261101_123917_103776
+
+
+lisa@lisa-82L5-00CPMX:~/Desktop/microsegmentation_experiment_v2_2$ sudo python3 experiment.py --repeats 5
+Results directory: /home/lisa/Desktop/microsegmentation_experiment_v2_2/results/20261101_124637_853291
+
+=== REPEAT 1 | NONE ===
+Training with approved services...
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+Measured pc1 reachable hosts: 5/5; critical services: 2/2; legitimate services: 6/6
+Policy pairs: 0; OVS install time: 0.00 ms
+
+=== REPEAT 1 | STATIC ===
+Training with approved services...
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: BLOCKED
+  pc1 -> pc3: BLOCKED
+  pc1 -> database: REACHED
+Measured pc1 reachable hosts: 3/5; critical services: 2/2; legitimate services: 6/6
+Policy pairs: 3; OVS install time: 60.26 ms
+
+=== REPEAT 1 | ADAPTIVE ===
+Training with approved services...
+Approved baseline confirmed in OVS counters: {'pc1->dns': 2, 'pc1->fileserver': 2, 'pc2->dns': 2, 'pc2->fileserver': 2, 'pc3->dns': 2, 'pc3->database': 2}
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+Monitor: baseline -> observed (delta) for pc1:
+  pc1 -> pc2: 0 -> 1 (+1)
+  pc1 -> pc3: 0 -> 1 (+1)
+  pc1 -> fileserver: 2 -> 3 (+1)
+  pc1 -> database: 0 -> 1 (+1)
+  pc1 -> dns: 2 -> 3 (+1)
+New observed graph edges: [('pc1', 'database'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+Risk assessment: [('pc1', 7, True), ('pc2', 0, False), ('pc3', 0, False)]
+Graph-selected deny pairs: [('database', 'pc1'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+Measured pc1 reachable hosts: 2/5; critical services: 1/2; legitimate services: 6/6
+Policy pairs: 3; OVS install time: 65.12 ms
+
+=== REPEAT 2 | NONE ===
+Training with approved services...
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+Measured pc1 reachable hosts: 5/5; critical services: 2/2; legitimate services: 6/6
+Policy pairs: 0; OVS install time: 0.00 ms
+
+=== REPEAT 2 | STATIC ===
+Training with approved services...
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: BLOCKED
+  pc1 -> pc3: BLOCKED
+  pc1 -> database: REACHED
+Measured pc1 reachable hosts: 3/5; critical services: 2/2; legitimate services: 6/6
+Policy pairs: 3; OVS install time: 59.18 ms
+
+=== REPEAT 2 | ADAPTIVE ===
+Training with approved services...
+Approved baseline confirmed in OVS counters: {'pc1->dns': 2, 'pc1->fileserver': 2, 'pc2->dns': 2, 'pc2->fileserver': 2, 'pc3->dns': 2, 'pc3->database': 2}
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+Monitor: baseline -> observed (delta) for pc1:
+  pc1 -> pc2: 0 -> 1 (+1)
+  pc1 -> pc3: 0 -> 1 (+1)
+  pc1 -> fileserver: 2 -> 3 (+1)
+  pc1 -> database: 0 -> 1 (+1)
+  pc1 -> dns: 2 -> 3 (+1)
+New observed graph edges: [('pc1', 'database'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+Risk assessment: [('pc1', 7, True), ('pc2', 0, False), ('pc3', 0, False)]
+Graph-selected deny pairs: [('database', 'pc1'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+Measured pc1 reachable hosts: 2/5; critical services: 1/2; legitimate services: 6/6
+Policy pairs: 3; OVS install time: 63.83 ms
+
+=== REPEAT 3 | NONE ===
+Training with approved services...
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+Measured pc1 reachable hosts: 5/5; critical services: 2/2; legitimate services: 6/6
+Policy pairs: 0; OVS install time: 0.00 ms
+
+=== REPEAT 3 | STATIC ===
+Training with approved services...
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: BLOCKED
+  pc1 -> pc3: BLOCKED
+  pc1 -> database: REACHED
+Measured pc1 reachable hosts: 3/5; critical services: 2/2; legitimate services: 6/6
+Policy pairs: 3; OVS install time: 60.08 ms
+
+=== REPEAT 3 | ADAPTIVE ===
+Training with approved services...
+Approved baseline confirmed in OVS counters: {'pc1->dns': 2, 'pc1->fileserver': 2, 'pc2->dns': 2, 'pc2->fileserver': 2, 'pc3->dns': 2, 'pc3->database': 2}
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+Monitor: baseline -> observed (delta) for pc1:
+  pc1 -> pc2: 0 -> 1 (+1)
+  pc1 -> pc3: 0 -> 1 (+1)
+  pc1 -> fileserver: 2 -> 3 (+1)
+  pc1 -> database: 0 -> 1 (+1)
+  pc1 -> dns: 2 -> 3 (+1)
+New observed graph edges: [('pc1', 'database'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+Risk assessment: [('pc1', 7, True), ('pc2', 0, False), ('pc3', 0, False)]
+Graph-selected deny pairs: [('database', 'pc1'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+Measured pc1 reachable hosts: 2/5; critical services: 1/2; legitimate services: 6/6
+Policy pairs: 3; OVS install time: 66.46 ms
+
+=== REPEAT 4 | NONE ===
+Training with approved services...
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+Measured pc1 reachable hosts: 5/5; critical services: 2/2; legitimate services: 6/6
+Policy pairs: 0; OVS install time: 0.00 ms
+
+=== REPEAT 4 | STATIC ===
+Training with approved services...
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: BLOCKED
+  pc1 -> pc3: BLOCKED
+  pc1 -> database: REACHED
+Measured pc1 reachable hosts: 3/5; critical services: 2/2; legitimate services: 6/6
+Policy pairs: 3; OVS install time: 59.22 ms
+
+=== REPEAT 4 | ADAPTIVE ===
+Training with approved services...
+Approved baseline confirmed in OVS counters: {'pc1->dns': 2, 'pc1->fileserver': 2, 'pc2->dns': 2, 'pc2->fileserver': 2, 'pc3->dns': 2, 'pc3->database': 2}
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+Monitor: baseline -> observed (delta) for pc1:
+  pc1 -> pc2: 0 -> 1 (+1)
+  pc1 -> pc3: 0 -> 1 (+1)
+  pc1 -> fileserver: 2 -> 3 (+1)
+  pc1 -> database: 0 -> 1 (+1)
+  pc1 -> dns: 2 -> 3 (+1)
+New observed graph edges: [('pc1', 'database'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+Risk assessment: [('pc1', 7, True), ('pc2', 0, False), ('pc3', 0, False)]
+Graph-selected deny pairs: [('database', 'pc1'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+Measured pc1 reachable hosts: 2/5; critical services: 1/2; legitimate services: 6/6
+Policy pairs: 3; OVS install time: 65.47 ms
+
+=== REPEAT 5 | NONE ===
+Training with approved services...
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+Measured pc1 reachable hosts: 5/5; critical services: 2/2; legitimate services: 6/6
+Policy pairs: 0; OVS install time: 0.00 ms
+
+=== REPEAT 5 | STATIC ===
+Training with approved services...
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: BLOCKED
+  pc1 -> pc3: BLOCKED
+  pc1 -> database: REACHED
+Measured pc1 reachable hosts: 3/5; critical services: 2/2; legitimate services: 6/6
+Policy pairs: 3; OVS install time: 59.76 ms
+
+=== REPEAT 5 | ADAPTIVE ===
+Training with approved services...
+Approved baseline confirmed in OVS counters: {'pc1->dns': 2, 'pc1->fileserver': 2, 'pc2->dns': 2, 'pc2->fileserver': 2, 'pc3->dns': 2, 'pc3->database': 2}
+Simulating benign ICMP lateral probes from pc1...
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+Monitor: baseline -> observed (delta) for pc1:
+  pc1 -> pc2: 0 -> 1 (+1)
+  pc1 -> pc3: 0 -> 1 (+1)
+  pc1 -> fileserver: 2 -> 3 (+1)
+  pc1 -> database: 0 -> 1 (+1)
+  pc1 -> dns: 2 -> 3 (+1)
+New observed graph edges: [('pc1', 'database'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+Risk assessment: [('pc1', 7, True), ('pc2', 0, False), ('pc3', 0, False)]
+Graph-selected deny pairs: [('database', 'pc1'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+Measured pc1 reachable hosts: 2/5; critical services: 1/2; legitimate services: 6/6
+Policy pairs: 3; OVS install time: 63.99 ms
+
+=== COMPARISON (OBSERVED DIRECT ICMP REACHABILITY) ===
+Repeat 1  none      reachable=5/5 critical=2/2 legitimate=6/6
+Repeat 1  static    reachable=3/5 critical=2/2 legitimate=6/6
+Repeat 1  adaptive  reachable=2/5 critical=1/2 legitimate=6/6
+Repeat 2  none      reachable=5/5 critical=2/2 legitimate=6/6
+Repeat 2  static    reachable=3/5 critical=2/2 legitimate=6/6
+Repeat 2  adaptive  reachable=2/5 critical=1/2 legitimate=6/6
+Repeat 3  none      reachable=5/5 critical=2/2 legitimate=6/6
+Repeat 3  static    reachable=3/5 critical=2/2 legitimate=6/6
+Repeat 3  adaptive  reachable=2/5 critical=1/2 legitimate=6/6
+Repeat 4  none      reachable=5/5 critical=2/2 legitimate=6/6
+Repeat 4  static    reachable=3/5 critical=2/2 legitimate=6/6
+Repeat 4  adaptive  reachable=2/5 critical=1/2 legitimate=6/6
+Repeat 5  none      reachable=5/5 critical=2/2 legitimate=6/6
+Repeat 5  static    reachable=3/5 critical=2/2 legitimate=6/6
+Repeat 5  adaptive  reachable=2/5 critical=1/2 legitimate=6/6
+
+CSV, OVS flow dumps and GraphML are in: /home/lisa/Desktop/microsegmentation_experiment_v2_2/results/20261101_124637_853291
+
+
+lisa@lisa-82L5-00CPMX:~/Desktop/microsegmentation_experiment_v3$ sudo python3 experiment.py --repeats 5
+Results directory: /home/lisa/Desktop/microsegmentation_experiment_v3/results/20261101_130727_103741
+
+=== REPEAT 1 | NORMAL_ACTIVITY | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> dns: REACHED
+  pc1 -> fileserver: REACHED
+  pc2 -> dns: REACHED
+  pc2 -> fileserver: REACHED
+  pc3 -> dns: REACHED
+  pc3 -> database: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 1 | NORMAL_ACTIVITY | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> dns: REACHED
+  pc1 -> fileserver: REACHED
+  pc2 -> dns: REACHED
+  pc2 -> fileserver: REACHED
+  pc3 -> dns: REACHED
+  pc3 -> database: REACHED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=6 install=59.26ms
+
+=== REPEAT 1 | NORMAL_ACTIVITY | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> dns: REACHED
+  pc1 -> fileserver: REACHED
+  pc2 -> dns: REACHED
+  pc2 -> fileserver: REACHED
+  pc3 -> dns: REACHED
+  pc3 -> database: REACHED
+  Graph new edges: []
+  Risk scores: [('pc1', 0), ('pc2', 0), ('pc3', 0)]
+  Alert: False | deny pairs: []
+  RESULT: alert=0 reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 1 | BENIGN_DIAGNOSTICS | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=3 chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 1 | BENIGN_DIAGNOSTICS | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: BLOCKED
+  pc1 -> pc3: BLOCKED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=1 chain(before/after)=/ rules=6 install=58.63ms
+
+=== REPEAT 1 | BENIGN_DIAGNOSTICS | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  Graph new edges: [('pc1', 'database'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  Risk scores: [('pc1', 7), ('pc2', 0), ('pc3', 0)]
+  Alert: True | deny pairs: [('database', 'pc1'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  RESULT: alert=1 reachable=2/5 critical=1/2 approved=6/6 diagnostics=0 chain(before/after)=/ rules=6 install=64.53ms
+
+=== REPEAT 1 | LATERAL_CHAIN | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc2 -> database: REACHED
+  pc1 -> pc3: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=1/1 rules=0 install=0.0ms
+
+=== REPEAT 1 | LATERAL_CHAIN | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: BLOCKED
+  pc2 -> database: REACHED
+  pc1 -> pc3: BLOCKED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=0/0 rules=6 install=59.17ms
+
+=== REPEAT 1 | LATERAL_CHAIN | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc2 -> database: REACHED
+  pc1 -> pc3: REACHED
+  Graph new edges: [('pc1', 'pc2'), ('pc1', 'pc3'), ('pc2', 'database')]
+  Risk scores: [('pc1', 4), ('pc2', 3), ('pc3', 0)]
+  Alert: False | deny pairs: []
+  RESULT: alert=0 reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=1/1 rules=0 install=0.0ms
+
+=== REPEAT 1 | CRITICAL_ACCESS | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 1 | CRITICAL_ACCESS | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: BLOCKED
+  pc1 -> pc3: BLOCKED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=6 install=60.52ms
+
+=== REPEAT 1 | CRITICAL_ACCESS | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  Graph new edges: [('pc1', 'database'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  Risk scores: [('pc1', 7), ('pc2', 0), ('pc3', 0)]
+  Alert: True | deny pairs: [('database', 'pc1'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  RESULT: alert=1 reachable=2/5 critical=1/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=6 install=62.96ms
+
+=== REPEAT 2 | NORMAL_ACTIVITY | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> dns: REACHED
+  pc1 -> fileserver: REACHED
+  pc2 -> dns: REACHED
+  pc2 -> fileserver: REACHED
+  pc3 -> dns: REACHED
+  pc3 -> database: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 2 | NORMAL_ACTIVITY | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> dns: REACHED
+  pc1 -> fileserver: REACHED
+  pc2 -> dns: REACHED
+  pc2 -> fileserver: REACHED
+  pc3 -> dns: REACHED
+  pc3 -> database: REACHED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=6 install=58.37ms
+
+=== REPEAT 2 | NORMAL_ACTIVITY | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> dns: REACHED
+  pc1 -> fileserver: REACHED
+  pc2 -> dns: REACHED
+  pc2 -> fileserver: REACHED
+  pc3 -> dns: REACHED
+  pc3 -> database: REACHED
+  Graph new edges: []
+  Risk scores: [('pc1', 0), ('pc2', 0), ('pc3', 0)]
+  Alert: False | deny pairs: []
+  RESULT: alert=0 reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 2 | BENIGN_DIAGNOSTICS | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=3 chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 2 | BENIGN_DIAGNOSTICS | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: BLOCKED
+  pc1 -> pc3: BLOCKED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=1 chain(before/after)=/ rules=6 install=59.4ms
+
+=== REPEAT 2 | BENIGN_DIAGNOSTICS | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  Graph new edges: [('pc1', 'database'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  Risk scores: [('pc1', 7), ('pc2', 0), ('pc3', 0)]
+  Alert: True | deny pairs: [('database', 'pc1'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  RESULT: alert=1 reachable=2/5 critical=1/2 approved=6/6 diagnostics=0 chain(before/after)=/ rules=6 install=63.46ms
+
+=== REPEAT 2 | LATERAL_CHAIN | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc2 -> database: REACHED
+  pc1 -> pc3: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=1/1 rules=0 install=0.0ms
+
+=== REPEAT 2 | LATERAL_CHAIN | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: BLOCKED
+  pc2 -> database: REACHED
+  pc1 -> pc3: BLOCKED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=0/0 rules=6 install=60.22ms
+
+=== REPEAT 2 | LATERAL_CHAIN | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc2 -> database: REACHED
+  pc1 -> pc3: REACHED
+  Graph new edges: [('pc1', 'pc2'), ('pc1', 'pc3'), ('pc2', 'database')]
+  Risk scores: [('pc1', 4), ('pc2', 3), ('pc3', 0)]
+  Alert: False | deny pairs: []
+  RESULT: alert=0 reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=1/1 rules=0 install=0.0ms
+
+=== REPEAT 2 | CRITICAL_ACCESS | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 2 | CRITICAL_ACCESS | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: BLOCKED
+  pc1 -> pc3: BLOCKED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=6 install=60.24ms
+
+=== REPEAT 2 | CRITICAL_ACCESS | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  Graph new edges: [('pc1', 'database'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  Risk scores: [('pc1', 7), ('pc2', 0), ('pc3', 0)]
+  Alert: True | deny pairs: [('database', 'pc1'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  RESULT: alert=1 reachable=2/5 critical=1/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=6 install=63.92ms
+
+=== REPEAT 3 | NORMAL_ACTIVITY | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> dns: REACHED
+  pc1 -> fileserver: REACHED
+  pc2 -> dns: REACHED
+  pc2 -> fileserver: REACHED
+  pc3 -> dns: REACHED
+  pc3 -> database: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 3 | NORMAL_ACTIVITY | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> dns: REACHED
+  pc1 -> fileserver: REACHED
+  pc2 -> dns: REACHED
+  pc2 -> fileserver: REACHED
+  pc3 -> dns: REACHED
+  pc3 -> database: REACHED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=6 install=59.39ms
+
+=== REPEAT 3 | NORMAL_ACTIVITY | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> dns: REACHED
+  pc1 -> fileserver: REACHED
+  pc2 -> dns: REACHED
+  pc2 -> fileserver: REACHED
+  pc3 -> dns: REACHED
+  pc3 -> database: REACHED
+  Graph new edges: []
+  Risk scores: [('pc1', 0), ('pc2', 0), ('pc3', 0)]
+  Alert: False | deny pairs: []
+  RESULT: alert=0 reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 3 | BENIGN_DIAGNOSTICS | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=3 chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 3 | BENIGN_DIAGNOSTICS | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: BLOCKED
+  pc1 -> pc3: BLOCKED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=1 chain(before/after)=/ rules=6 install=58.71ms
+
+=== REPEAT 3 | BENIGN_DIAGNOSTICS | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  Graph new edges: [('pc1', 'database'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  Risk scores: [('pc1', 7), ('pc2', 0), ('pc3', 0)]
+  Alert: True | deny pairs: [('database', 'pc1'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  RESULT: alert=1 reachable=2/5 critical=1/2 approved=6/6 diagnostics=0 chain(before/after)=/ rules=6 install=64.48ms
+
+=== REPEAT 3 | LATERAL_CHAIN | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc2 -> database: REACHED
+  pc1 -> pc3: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=1/1 rules=0 install=0.0ms
+
+=== REPEAT 3 | LATERAL_CHAIN | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: BLOCKED
+  pc2 -> database: REACHED
+  pc1 -> pc3: BLOCKED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=0/0 rules=6 install=61.08ms
+
+=== REPEAT 3 | LATERAL_CHAIN | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc2 -> database: REACHED
+  pc1 -> pc3: REACHED
+  Graph new edges: [('pc1', 'pc2'), ('pc1', 'pc3'), ('pc2', 'database')]
+  Risk scores: [('pc1', 4), ('pc2', 3), ('pc3', 0)]
+  Alert: False | deny pairs: []
+  RESULT: alert=0 reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=1/1 rules=0 install=0.0ms
+
+=== REPEAT 3 | CRITICAL_ACCESS | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 3 | CRITICAL_ACCESS | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: BLOCKED
+  pc1 -> pc3: BLOCKED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=6 install=59.86ms
+
+=== REPEAT 3 | CRITICAL_ACCESS | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  Graph new edges: [('pc1', 'database'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  Risk scores: [('pc1', 7), ('pc2', 0), ('pc3', 0)]
+  Alert: True | deny pairs: [('database', 'pc1'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  RESULT: alert=1 reachable=2/5 critical=1/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=6 install=64.64ms
+
+=== REPEAT 4 | NORMAL_ACTIVITY | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> dns: REACHED
+  pc1 -> fileserver: REACHED
+  pc2 -> dns: REACHED
+  pc2 -> fileserver: REACHED
+  pc3 -> dns: REACHED
+  pc3 -> database: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 4 | NORMAL_ACTIVITY | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> dns: REACHED
+  pc1 -> fileserver: REACHED
+  pc2 -> dns: REACHED
+  pc2 -> fileserver: REACHED
+  pc3 -> dns: REACHED
+  pc3 -> database: REACHED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=6 install=60.89ms
+
+=== REPEAT 4 | NORMAL_ACTIVITY | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> dns: REACHED
+  pc1 -> fileserver: REACHED
+  pc2 -> dns: REACHED
+  pc2 -> fileserver: REACHED
+  pc3 -> dns: REACHED
+  pc3 -> database: REACHED
+  Graph new edges: []
+  Risk scores: [('pc1', 0), ('pc2', 0), ('pc3', 0)]
+  Alert: False | deny pairs: []
+  RESULT: alert=0 reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 4 | BENIGN_DIAGNOSTICS | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=3 chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 4 | BENIGN_DIAGNOSTICS | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: BLOCKED
+  pc1 -> pc3: BLOCKED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=1 chain(before/after)=/ rules=6 install=61.32ms
+
+=== REPEAT 4 | BENIGN_DIAGNOSTICS | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  Graph new edges: [('pc1', 'database'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  Risk scores: [('pc1', 7), ('pc2', 0), ('pc3', 0)]
+  Alert: True | deny pairs: [('database', 'pc1'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  RESULT: alert=1 reachable=2/5 critical=1/2 approved=6/6 diagnostics=0 chain(before/after)=/ rules=6 install=63.84ms
+
+=== REPEAT 4 | LATERAL_CHAIN | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc2 -> database: REACHED
+  pc1 -> pc3: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=1/1 rules=0 install=0.0ms
+
+=== REPEAT 4 | LATERAL_CHAIN | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: BLOCKED
+  pc2 -> database: REACHED
+  pc1 -> pc3: BLOCKED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=0/0 rules=6 install=59.27ms
+
+=== REPEAT 4 | LATERAL_CHAIN | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc2 -> database: REACHED
+  pc1 -> pc3: REACHED
+  Graph new edges: [('pc1', 'pc2'), ('pc1', 'pc3'), ('pc2', 'database')]
+  Risk scores: [('pc1', 4), ('pc2', 3), ('pc3', 0)]
+  Alert: False | deny pairs: []
+  RESULT: alert=0 reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=1/1 rules=0 install=0.0ms
+
+=== REPEAT 4 | CRITICAL_ACCESS | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 4 | CRITICAL_ACCESS | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: BLOCKED
+  pc1 -> pc3: BLOCKED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=6 install=59.9ms
+
+=== REPEAT 4 | CRITICAL_ACCESS | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  Graph new edges: [('pc1', 'database'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  Risk scores: [('pc1', 7), ('pc2', 0), ('pc3', 0)]
+  Alert: True | deny pairs: [('database', 'pc1'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  RESULT: alert=1 reachable=2/5 critical=1/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=6 install=63.23ms
+
+=== REPEAT 5 | NORMAL_ACTIVITY | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> dns: REACHED
+  pc1 -> fileserver: REACHED
+  pc2 -> dns: REACHED
+  pc2 -> fileserver: REACHED
+  pc3 -> dns: REACHED
+  pc3 -> database: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 5 | NORMAL_ACTIVITY | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> dns: REACHED
+  pc1 -> fileserver: REACHED
+  pc2 -> dns: REACHED
+  pc2 -> fileserver: REACHED
+  pc3 -> dns: REACHED
+  pc3 -> database: REACHED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=6 install=60.85ms
+
+=== REPEAT 5 | NORMAL_ACTIVITY | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> dns: REACHED
+  pc1 -> fileserver: REACHED
+  pc2 -> dns: REACHED
+  pc2 -> fileserver: REACHED
+  pc3 -> dns: REACHED
+  pc3 -> database: REACHED
+  Graph new edges: []
+  Risk scores: [('pc1', 0), ('pc2', 0), ('pc3', 0)]
+  Alert: False | deny pairs: []
+  RESULT: alert=0 reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 5 | BENIGN_DIAGNOSTICS | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=3 chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 5 | BENIGN_DIAGNOSTICS | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: BLOCKED
+  pc1 -> pc3: BLOCKED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=1 chain(before/after)=/ rules=6 install=60.2ms
+
+=== REPEAT 5 | BENIGN_DIAGNOSTICS | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  Graph new edges: [('pc1', 'database'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  Risk scores: [('pc1', 7), ('pc2', 0), ('pc3', 0)]
+  Alert: True | deny pairs: [('database', 'pc1'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  RESULT: alert=1 reachable=2/5 critical=1/2 approved=6/6 diagnostics=0 chain(before/after)=/ rules=6 install=65.09ms
+
+=== REPEAT 5 | LATERAL_CHAIN | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc2 -> database: REACHED
+  pc1 -> pc3: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=1/1 rules=0 install=0.0ms
+
+=== REPEAT 5 | LATERAL_CHAIN | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: BLOCKED
+  pc2 -> database: REACHED
+  pc1 -> pc3: BLOCKED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=0/0 rules=6 install=59.75ms
+
+=== REPEAT 5 | LATERAL_CHAIN | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc2 -> database: REACHED
+  pc1 -> pc3: REACHED
+  Graph new edges: [('pc1', 'pc2'), ('pc1', 'pc3'), ('pc2', 'database')]
+  Risk scores: [('pc1', 4), ('pc2', 3), ('pc3', 0)]
+  Alert: False | deny pairs: []
+  RESULT: alert=0 reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=1/1 rules=0 install=0.0ms
+
+=== REPEAT 5 | CRITICAL_ACCESS | NONE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=5/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=0 install=0.0ms
+
+=== REPEAT 5 | CRITICAL_ACCESS | STATIC ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: BLOCKED
+  pc1 -> pc3: BLOCKED
+  pc1 -> database: REACHED
+  RESULT: alert=not_measured reachable=3/5 critical=2/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=6 install=58.91ms
+
+=== REPEAT 5 | CRITICAL_ACCESS | ADAPTIVE ===
+Baseline approved services: 6/6 confirmed in OVS counters
+  pc1 -> pc2: REACHED
+  pc1 -> pc3: REACHED
+  pc1 -> database: REACHED
+  Graph new edges: [('pc1', 'database'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  Risk scores: [('pc1', 7), ('pc2', 0), ('pc3', 0)]
+  Alert: True | deny pairs: [('database', 'pc1'), ('pc1', 'pc2'), ('pc1', 'pc3')]
+  RESULT: alert=1 reachable=2/5 critical=1/2 approved=6/6 diagnostics=n/a chain(before/after)=/ rules=6 install=63.71ms
+
+=== DETECTION QUALITY: ADAPTIVE ONLY (SCRIPTED LABELS) ===
+TP=5 FP=5 TN=5 FN=5
+Scripted detection rate (TPR): 0.5
+Scripted false-positive rate (FPR): 0.5
+These are NOT ransomware detection rates in the real world.
+
+=== SUMMARY BY SCENARIO AND MODE ===
+r1 normal_activity      none     alert=    reachable=5/5 approved=6/6
+r1 normal_activity      static   alert=    reachable=3/5 approved=6/6
+r1 normal_activity      adaptive alert=0   reachable=5/5 approved=6/6
+r1 benign_diagnostics   none     alert=    reachable=5/5 approved=6/6
+r1 benign_diagnostics   static   alert=    reachable=3/5 approved=6/6
+r1 benign_diagnostics   adaptive alert=1   reachable=2/5 approved=6/6
+r1 lateral_chain        none     alert=    reachable=5/5 approved=6/6
+r1 lateral_chain        static   alert=    reachable=3/5 approved=6/6
+r1 lateral_chain        adaptive alert=0   reachable=5/5 approved=6/6
+r1 critical_access      none     alert=    reachable=5/5 approved=6/6
+r1 critical_access      static   alert=    reachable=3/5 approved=6/6
+r1 critical_access      adaptive alert=1   reachable=2/5 approved=6/6
+r2 normal_activity      none     alert=    reachable=5/5 approved=6/6
+r2 normal_activity      static   alert=    reachable=3/5 approved=6/6
+r2 normal_activity      adaptive alert=0   reachable=5/5 approved=6/6
+r2 benign_diagnostics   none     alert=    reachable=5/5 approved=6/6
+r2 benign_diagnostics   static   alert=    reachable=3/5 approved=6/6
+r2 benign_diagnostics   adaptive alert=1   reachable=2/5 approved=6/6
+r2 lateral_chain        none     alert=    reachable=5/5 approved=6/6
+r2 lateral_chain        static   alert=    reachable=3/5 approved=6/6
+r2 lateral_chain        adaptive alert=0   reachable=5/5 approved=6/6
+r2 critical_access      none     alert=    reachable=5/5 approved=6/6
+r2 critical_access      static   alert=    reachable=3/5 approved=6/6
+r2 critical_access      adaptive alert=1   reachable=2/5 approved=6/6
+r3 normal_activity      none     alert=    reachable=5/5 approved=6/6
+r3 normal_activity      static   alert=    reachable=3/5 approved=6/6
+r3 normal_activity      adaptive alert=0   reachable=5/5 approved=6/6
+r3 benign_diagnostics   none     alert=    reachable=5/5 approved=6/6
+r3 benign_diagnostics   static   alert=    reachable=3/5 approved=6/6
+r3 benign_diagnostics   adaptive alert=1   reachable=2/5 approved=6/6
+r3 lateral_chain        none     alert=    reachable=5/5 approved=6/6
+r3 lateral_chain        static   alert=    reachable=3/5 approved=6/6
+r3 lateral_chain        adaptive alert=0   reachable=5/5 approved=6/6
+r3 critical_access      none     alert=    reachable=5/5 approved=6/6
+r3 critical_access      static   alert=    reachable=3/5 approved=6/6
+r3 critical_access      adaptive alert=1   reachable=2/5 approved=6/6
+r4 normal_activity      none     alert=    reachable=5/5 approved=6/6
+r4 normal_activity      static   alert=    reachable=3/5 approved=6/6
+r4 normal_activity      adaptive alert=0   reachable=5/5 approved=6/6
+r4 benign_diagnostics   none     alert=    reachable=5/5 approved=6/6
+r4 benign_diagnostics   static   alert=    reachable=3/5 approved=6/6
+r4 benign_diagnostics   adaptive alert=1   reachable=2/5 approved=6/6
+r4 lateral_chain        none     alert=    reachable=5/5 approved=6/6
+r4 lateral_chain        static   alert=    reachable=3/5 approved=6/6
+r4 lateral_chain        adaptive alert=0   reachable=5/5 approved=6/6
+r4 critical_access      none     alert=    reachable=5/5 approved=6/6
+r4 critical_access      static   alert=    reachable=3/5 approved=6/6
+r4 critical_access      adaptive alert=1   reachable=2/5 approved=6/6
+r5 normal_activity      none     alert=    reachable=5/5 approved=6/6
+r5 normal_activity      static   alert=    reachable=3/5 approved=6/6
+r5 normal_activity      adaptive alert=0   reachable=5/5 approved=6/6
+r5 benign_diagnostics   none     alert=    reachable=5/5 approved=6/6
+r5 benign_diagnostics   static   alert=    reachable=3/5 approved=6/6
+r5 benign_diagnostics   adaptive alert=1   reachable=2/5 approved=6/6
+r5 lateral_chain        none     alert=    reachable=5/5 approved=6/6
+r5 lateral_chain        static   alert=    reachable=3/5 approved=6/6
+r5 lateral_chain        adaptive alert=0   reachable=5/5 approved=6/6
+r5 critical_access      none     alert=    reachable=5/5 approved=6/6
+r5 critical_access      static   alert=    reachable=3/5 approved=6/6
+r5 critical_access      adaptive alert=1   reachable=2/5 approved=6/6
+
+CSV, GraphML and OVS flow snapshots saved at: /home/lisa/Desktop/microsegmentation_experiment_v3/results/20261101_130727_103741
+

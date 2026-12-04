@@ -1,0 +1,107 @@
+{
+  "created": "2026-11-01T13:06:39",
+  "os": "Linux lisa-82L5-00CPMX 7.0.0-38-generic #38-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 09:10:14 UTC 2026 x86_64 GNU/Linux",
+  "mininet_version": "2.3.0",
+  "openvswitch_version": "ovs-ofctl (Open vSwitch) 3.7.1",
+  "scenarios": [
+    {
+      "slug": "normal_activity",
+      "label": "benign",
+      "probes": [
+        [
+          "pc1",
+          "dns"
+        ],
+        [
+          "pc1",
+          "fileserver"
+        ],
+        [
+          "pc2",
+          "dns"
+        ],
+        [
+          "pc2",
+          "fileserver"
+        ],
+        [
+          "pc3",
+          "dns"
+        ],
+        [
+          "pc3",
+          "database"
+        ]
+      ]
+    },
+    {
+      "slug": "benign_diagnostics",
+      "label": "benign",
+      "probes": [
+        [
+          "pc1",
+          "pc2"
+        ],
+        [
+          "pc1",
+          "pc3"
+        ],
+        [
+          "pc1",
+          "database"
+        ]
+      ]
+    },
+    {
+      "slug": "lateral_chain",
+      "label": "simulated_lateral_activity",
+      "probes": [
+        [
+          "pc1",
+          "pc2"
+        ],
+        [
+          "pc2",
+          "database"
+        ],
+        [
+          "pc1",
+          "pc3"
+        ]
+      ]
+    },
+    {
+      "slug": "critical_access",
+      "label": "simulated_lateral_activity",
+      "probes": [
+        [
+          "pc1",
+          "pc2"
+        ],
+        [
+          "pc1",
+          "pc3"
+        ],
+        [
+          "pc1",
+          "database"
+        ]
+      ]
+    }
+  ],
+  "modes": [
+    "none",
+    "static",
+    "adaptive"
+  ],
+  "repeats": 1,
+  "ground_truth": "Experimenter-authored safe scenario labels, NOT verified malware",
+  "telemetry": "ICMPv4 echo-request per-pair OpenFlow counters only",
+  "limits": [
+    "No ransomware, exploitation or actual host compromise",
+    "No real TCP/UDP service tests or real DNS service",
+    "No continuous online detector, no external networks",
+    "Two-hop check is two independent pings, not pivoting through pc2",
+    "Alert can occur after first probe succeeded"
+  ]
+}

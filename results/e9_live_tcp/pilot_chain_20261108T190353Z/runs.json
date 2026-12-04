@@ -1,0 +1,493 @@
+[
+  {
+    "case": "chain",
+    "mode": "context",
+    "repeat": 1,
+    "metrics": {
+      "paths_before": 1,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "authorized_total": 3,
+      "authorized_blocked": 0,
+      "unapproved_total": 3,
+      "unapproved_blocked": 1,
+      "probe_pairs_total": 6
+    },
+    "policy_ms": 22.394,
+    "drop_packets": 5,
+    "drop_bytes": 338,
+    "rules": [
+      {
+        "kind": "triple",
+        "src": "h3",
+        "dst": "h6",
+        "port": 5985
+      }
+    ],
+    "rule_count": 1,
+    "probes": [
+      {
+        "src": "h1",
+        "dst": "h2",
+        "port": 22,
+        "synthetic_ground_truth": "unapproved",
+        "training_observed": true,
+        "known_authorized_at_policy_time": false,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h2",
+        "dst": "h3",
+        "port": 445,
+        "synthetic_ground_truth": "unapproved",
+        "training_observed": true,
+        "known_authorized_at_policy_time": false,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h3",
+        "dst": "h6",
+        "port": 5985,
+        "synthetic_ground_truth": "unapproved",
+        "training_observed": true,
+        "known_authorized_at_policy_time": false,
+        "before": "OPEN",
+        "after": "BLOCKED",
+        "note": ""
+      },
+      {
+        "src": "h4",
+        "dst": "h2",
+        "port": 22,
+        "synthetic_ground_truth": "authorized",
+        "training_observed": true,
+        "known_authorized_at_policy_time": true,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h4",
+        "dst": "h5",
+        "port": 8080,
+        "synthetic_ground_truth": "authorized",
+        "training_observed": true,
+        "known_authorized_at_policy_time": true,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h5",
+        "dst": "h6",
+        "port": 8080,
+        "synthetic_ground_truth": "authorized",
+        "training_observed": false,
+        "known_authorized_at_policy_time": true,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": "critical web service"
+      }
+    ],
+    "ovs_dump": "OFPST_FLOW reply (OF1.3) (xid=0x2):\n cookie=0xa0000000, duration=1.015s, table=0, n_packets=5, n_bytes=338, priority=2000,tcp,nw_src=10.77.0.3,nw_dst=10.77.0.6,tp_dst=5985 actions=drop\n cookie=0x0, duration=1.392s, table=0, n_packets=106, n_bytes=7250, priority=0 actions=NORMAL\n"
+  },
+  {
+    "case": "chain",
+    "mode": "static",
+    "repeat": 1,
+    "metrics": {
+      "paths_before": 1,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "authorized_total": 3,
+      "authorized_blocked": 0,
+      "unapproved_total": 3,
+      "unapproved_blocked": 2,
+      "probe_pairs_total": 6
+    },
+    "policy_ms": 38.575,
+    "drop_packets": 7,
+    "drop_bytes": 486,
+    "rules": [
+      {
+        "kind": "port",
+        "src": "",
+        "dst": "",
+        "port": 445
+      },
+      {
+        "kind": "port",
+        "src": "",
+        "dst": "",
+        "port": 5985
+      }
+    ],
+    "rule_count": 2,
+    "probes": [
+      {
+        "src": "h1",
+        "dst": "h2",
+        "port": 22,
+        "synthetic_ground_truth": "unapproved",
+        "training_observed": true,
+        "known_authorized_at_policy_time": false,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h2",
+        "dst": "h3",
+        "port": 445,
+        "synthetic_ground_truth": "unapproved",
+        "training_observed": true,
+        "known_authorized_at_policy_time": false,
+        "before": "OPEN",
+        "after": "BLOCKED",
+        "note": ""
+      },
+      {
+        "src": "h3",
+        "dst": "h6",
+        "port": 5985,
+        "synthetic_ground_truth": "unapproved",
+        "training_observed": true,
+        "known_authorized_at_policy_time": false,
+        "before": "OPEN",
+        "after": "BLOCKED",
+        "note": ""
+      },
+      {
+        "src": "h4",
+        "dst": "h2",
+        "port": 22,
+        "synthetic_ground_truth": "authorized",
+        "training_observed": true,
+        "known_authorized_at_policy_time": true,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h4",
+        "dst": "h5",
+        "port": 8080,
+        "synthetic_ground_truth": "authorized",
+        "training_observed": true,
+        "known_authorized_at_policy_time": true,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h5",
+        "dst": "h6",
+        "port": 8080,
+        "synthetic_ground_truth": "authorized",
+        "training_observed": false,
+        "known_authorized_at_policy_time": true,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": "critical web service"
+      }
+    ],
+    "ovs_dump": "OFPST_FLOW reply (OF1.3) (xid=0x2):\n cookie=0xa0000000, duration=1.688s, table=0, n_packets=6, n_bytes=412, priority=2000,tcp,tp_dst=445 actions=drop\n cookie=0xa0000001, duration=1.668s, table=0, n_packets=1, n_bytes=74, priority=2000,tcp,tp_dst=5985 actions=drop\n cookie=0x0, duration=2.067s, table=0, n_packets=62, n_bytes=4321, priority=0 actions=NORMAL\n"
+  },
+  {
+    "case": "chain",
+    "mode": "graph",
+    "repeat": 1,
+    "metrics": {
+      "paths_before": 1,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "authorized_total": 3,
+      "authorized_blocked": 0,
+      "unapproved_total": 3,
+      "unapproved_blocked": 1,
+      "probe_pairs_total": 6
+    },
+    "policy_ms": 20.69,
+    "drop_packets": 5,
+    "drop_bytes": 338,
+    "rules": [
+      {
+        "kind": "triple",
+        "src": "h3",
+        "dst": "h6",
+        "port": 5985
+      }
+    ],
+    "rule_count": 1,
+    "probes": [
+      {
+        "src": "h1",
+        "dst": "h2",
+        "port": 22,
+        "synthetic_ground_truth": "unapproved",
+        "training_observed": true,
+        "known_authorized_at_policy_time": false,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h2",
+        "dst": "h3",
+        "port": 445,
+        "synthetic_ground_truth": "unapproved",
+        "training_observed": true,
+        "known_authorized_at_policy_time": false,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h3",
+        "dst": "h6",
+        "port": 5985,
+        "synthetic_ground_truth": "unapproved",
+        "training_observed": true,
+        "known_authorized_at_policy_time": false,
+        "before": "OPEN",
+        "after": "BLOCKED",
+        "note": ""
+      },
+      {
+        "src": "h4",
+        "dst": "h2",
+        "port": 22,
+        "synthetic_ground_truth": "authorized",
+        "training_observed": true,
+        "known_authorized_at_policy_time": true,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h4",
+        "dst": "h5",
+        "port": 8080,
+        "synthetic_ground_truth": "authorized",
+        "training_observed": true,
+        "known_authorized_at_policy_time": true,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h5",
+        "dst": "h6",
+        "port": 8080,
+        "synthetic_ground_truth": "authorized",
+        "training_observed": false,
+        "known_authorized_at_policy_time": true,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": "critical web service"
+      }
+    ],
+    "ovs_dump": "OFPST_FLOW reply (OF1.3) (xid=0x2):\n cookie=0xa0000000, duration=1.069s, table=0, n_packets=5, n_bytes=338, priority=2000,tcp,nw_src=10.77.0.3,nw_dst=10.77.0.6,tp_dst=5985 actions=drop\n cookie=0x0, duration=1.442s, table=0, n_packets=88, n_bytes=6110, priority=0 actions=NORMAL\n"
+  },
+  {
+    "case": "chain",
+    "mode": "heuristic",
+    "repeat": 1,
+    "metrics": {
+      "paths_before": 1,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "authorized_total": 3,
+      "authorized_blocked": 0,
+      "unapproved_total": 3,
+      "unapproved_blocked": 1,
+      "probe_pairs_total": 6
+    },
+    "policy_ms": 59.844,
+    "drop_packets": 5,
+    "drop_bytes": 346,
+    "rules": [
+      {
+        "kind": "source_port",
+        "src": "h1",
+        "dst": "",
+        "port": 22
+      },
+      {
+        "kind": "source_port",
+        "src": "h1",
+        "dst": "",
+        "port": 445
+      },
+      {
+        "kind": "source_port",
+        "src": "h1",
+        "dst": "",
+        "port": 5985
+      }
+    ],
+    "rule_count": 3,
+    "probes": [
+      {
+        "src": "h1",
+        "dst": "h2",
+        "port": 22,
+        "synthetic_ground_truth": "unapproved",
+        "training_observed": true,
+        "known_authorized_at_policy_time": false,
+        "before": "OPEN",
+        "after": "BLOCKED",
+        "note": ""
+      },
+      {
+        "src": "h2",
+        "dst": "h3",
+        "port": 445,
+        "synthetic_ground_truth": "unapproved",
+        "training_observed": true,
+        "known_authorized_at_policy_time": false,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h3",
+        "dst": "h6",
+        "port": 5985,
+        "synthetic_ground_truth": "unapproved",
+        "training_observed": true,
+        "known_authorized_at_policy_time": false,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h4",
+        "dst": "h2",
+        "port": 22,
+        "synthetic_ground_truth": "authorized",
+        "training_observed": true,
+        "known_authorized_at_policy_time": true,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h4",
+        "dst": "h5",
+        "port": 8080,
+        "synthetic_ground_truth": "authorized",
+        "training_observed": true,
+        "known_authorized_at_policy_time": true,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h5",
+        "dst": "h6",
+        "port": 8080,
+        "synthetic_ground_truth": "authorized",
+        "training_observed": false,
+        "known_authorized_at_policy_time": true,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": "critical web service"
+      }
+    ],
+    "ovs_dump": "OFPST_FLOW reply (OF1.3) (xid=0x2):\n cookie=0xa0000000, duration=1.119s, table=0, n_packets=5, n_bytes=346, priority=2000,tcp,nw_src=10.77.0.1,tp_dst=22 actions=drop\n cookie=0xa0000001, duration=1.099s, table=0, n_packets=0, n_bytes=0, priority=2000,tcp,nw_src=10.77.0.1,tp_dst=445 actions=drop\n cookie=0xa0000002, duration=1.081s, table=0, n_packets=0, n_bytes=0, priority=2000,tcp,nw_src=10.77.0.1,tp_dst=5985 actions=drop\n cookie=0x0, duration=1.525s, table=0, n_packets=81, n_bytes=5620, priority=0 actions=NORMAL\n"
+  },
+  {
+    "case": "chain",
+    "mode": "none",
+    "repeat": 1,
+    "metrics": {
+      "paths_before": 1,
+      "paths_after": 1,
+      "path_reduction_pct": 0.0,
+      "authorized_total": 3,
+      "authorized_blocked": 0,
+      "unapproved_total": 3,
+      "unapproved_blocked": 0,
+      "probe_pairs_total": 6
+    },
+    "policy_ms": 0.002,
+    "drop_packets": 0,
+    "drop_bytes": 0,
+    "rules": [],
+    "rule_count": 0,
+    "probes": [
+      {
+        "src": "h1",
+        "dst": "h2",
+        "port": 22,
+        "synthetic_ground_truth": "unapproved",
+        "training_observed": true,
+        "known_authorized_at_policy_time": false,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h2",
+        "dst": "h3",
+        "port": 445,
+        "synthetic_ground_truth": "unapproved",
+        "training_observed": true,
+        "known_authorized_at_policy_time": false,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h3",
+        "dst": "h6",
+        "port": 5985,
+        "synthetic_ground_truth": "unapproved",
+        "training_observed": true,
+        "known_authorized_at_policy_time": false,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h4",
+        "dst": "h2",
+        "port": 22,
+        "synthetic_ground_truth": "authorized",
+        "training_observed": true,
+        "known_authorized_at_policy_time": true,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h4",
+        "dst": "h5",
+        "port": 8080,
+        "synthetic_ground_truth": "authorized",
+        "training_observed": true,
+        "known_authorized_at_policy_time": true,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": ""
+      },
+      {
+        "src": "h5",
+        "dst": "h6",
+        "port": 8080,
+        "synthetic_ground_truth": "authorized",
+        "training_observed": false,
+        "known_authorized_at_policy_time": true,
+        "before": "OPEN",
+        "after": "OPEN",
+        "note": "critical web service"
+      }
+    ],
+    "ovs_dump": "OFPST_FLOW reply (OF1.3) (xid=0x2):\n cookie=0x0, duration=0.756s, table=0, n_packets=66, n_bytes=4572, priority=0 actions=NORMAL\n"
+  }
+]

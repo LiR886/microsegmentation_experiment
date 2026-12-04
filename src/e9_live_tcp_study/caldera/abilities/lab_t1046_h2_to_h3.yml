@@ -1,0 +1,13 @@
+- id: 6d572cf6-c04f-4db5-a9d3-5045ba4b5a12
+  name: LAB T1046 h2 to h3 TCP 445
+  description: Only use on h2 Sandcat agent in microseg-h2 group; TCP handshake to lab stub.
+  tactic: discovery
+  technique:
+    attack_id: T1046
+    name: Network Service Discovery
+  platforms:
+    linux:
+      sh:
+        command: |
+          python3 -c 'import socket; s=socket.create_connection(("10.77.0.3",445),2); print(s.recv(32)); s.close()'
+        timeout: 10

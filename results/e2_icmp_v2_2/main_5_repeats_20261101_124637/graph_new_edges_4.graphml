@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d2" for="edge" attr.name="packets" attr.type="long" />
+  <key id="d1" for="node" attr.name="critical" attr.type="long" />
+  <key id="d0" for="node" attr.name="role" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="pc1">
+      <data key="d0">workstation</data>
+      <data key="d1">0</data>
+    </node>
+    <node id="pc2">
+      <data key="d0">workstation</data>
+      <data key="d1">0</data>
+    </node>
+    <node id="pc3">
+      <data key="d0">workstation</data>
+      <data key="d1">0</data>
+    </node>
+    <node id="fileserver">
+      <data key="d0">service</data>
+      <data key="d1">1</data>
+    </node>
+    <node id="database">
+      <data key="d0">service</data>
+      <data key="d1">1</data>
+    </node>
+    <node id="dns">
+      <data key="d0">service</data>
+      <data key="d1">0</data>
+    </node>
+    <edge source="pc1" target="database">
+      <data key="d2">1</data>
+    </edge>
+    <edge source="pc1" target="pc2">
+      <data key="d2">1</data>
+    </edge>
+    <edge source="pc1" target="pc3">
+      <data key="d2">1</data>
+    </edge>
+  </graph>
+</graphml>

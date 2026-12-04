@@ -1,0 +1,35 @@
+{
+  "dataset": "LANL Comprehensive Multi-Source Cyber-Security Events (2015)",
+  "method": "time-sequential retrospective policy replay; no online prevention measured",
+  "anchor_redteam_event": {
+    "time": 150885,
+    "user": "U620@DOM1",
+    "source": "C17693",
+    "destination": "C1003"
+  },
+  "critical_targets_prealert_by_incoming_flow_count": [
+    "C5721",
+    "C17375",
+    "C1707"
+  ],
+  "time_range": [
+    147285,
+    158085
+  ],
+  "tcp_flows_scanned_in_range": 923269,
+  "invalid_records_seen": 0,
+  "redteam_events_in_eval_range": 9,
+  "windows": 4,
+  "replay_manifest_created": true,
+  "limitations": [
+    "Ground truth labels refer to authentication events, not all netflows.",
+    "Ground truth is used to choose alert time and alerted source; this is a post-alert containment study, not detection.",
+    "The initial known redteam event is the alert and is excluded from future-event evaluation.",
+    "Critical targets are a pre-alert centrality proxy, not confirmed business-critical servers.",
+    "Only observed TCP flow edges are analyzed. LANL flow collection is incomplete for full network reachability.",
+    "Control-flow paths do not prove host compromise or lateral movement.",
+    "Flow blocking is counterfactual until OVS lab replay is executed.",
+    "Known port values may be anonymized; static port ACL coverage is dataset-dependent.",
+    "Window path counts are capped at 10000 if graph is too dense."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "description": "Observed LANL host-pair path reenacted with synthetic TCP test services, NOT actual LANL traffic",
+  "source_dataset": "LANL 2015 flows.txt.gz",
+  "path_count_in_window": 567,
+  "original_to_lab": {
+    "C17693": "h1",
+    "C5074": "h2",
+    "C1707": "h3",
+    "C5332": "h4",
+    "C5721": "h6"
+  },
+  "edges": [
+    {
+      "src": "h1",
+      "dst": "h2",
+      "lab_port": 22,
+      "lanl_src": "C17693",
+      "lanl_dst": "C5074",
+      "lanl_dst_port": "N2273",
+      "observed_time": 150889,
+      "selected_for_drop": true
+    },
+    {
+      "src": "h2",
+      "dst": "h3",
+      "lab_port": 445,
+      "lanl_src": "C5074",
+      "lanl_dst": "C1707",
+      "lanl_dst_port": "N13",
+      "observed_time": 151785,
+      "selected_for_drop": false
+    },
+    {
+      "src": "h3",
+      "dst": "h4",
+      "lab_port": 5985,
+      "lanl_src": "C1707",
+      "lanl_dst": "C5332",
+      "lanl_dst_port": "N12000",
+      "observed_time": 150916,
+      "selected_for_drop": false
+    },
+    {
+      "src": "h4",
+      "dst": "h6",
+      "lab_port": 8080,
+      "lanl_src": "C5332",
+      "lanl_dst": "C5721",
+      "lanl_dst_port": "445",
+      "observed_time": 152145,
+      "selected_for_drop": false
+    }
+  ],
+  "policy_origin": "Earlier training window, not future evaluation"
+}

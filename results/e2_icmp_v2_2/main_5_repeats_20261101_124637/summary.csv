@@ -1,0 +1,16 @@
+repeat,mode,direct_reachable_hosts,total_other_hosts,direct_reachable_critical_services,total_critical_services,legitimate_services_pass,legitimate_services_total,denied_host_pairs,installed_drop_rules,policy_install_ms,graph_new_edges,pc1_risk_score,heuristic_triggered
+1,none,5,5,2,2,6,6,0,0,0.0,0,0,0
+1,static,3,5,2,2,6,6,3,6,60.26,0,0,0
+1,adaptive,2,5,1,2,6,6,3,6,65.12,3,7,1
+2,none,5,5,2,2,6,6,0,0,0.0,0,0,0
+2,static,3,5,2,2,6,6,3,6,59.18,0,0,0
+2,adaptive,2,5,1,2,6,6,3,6,63.83,3,7,1
+3,none,5,5,2,2,6,6,0,0,0.0,0,0,0
+3,static,3,5,2,2,6,6,3,6,60.08,0,0,0
+3,adaptive,2,5,1,2,6,6,3,6,66.46,3,7,1
+4,none,5,5,2,2,6,6,0,0,0.0,0,0,0
+4,static,3,5,2,2,6,6,3,6,59.22,0,0,0
+4,adaptive,2,5,1,2,6,6,3,6,65.47,3,7,1
+5,none,5,5,2,2,6,6,0,0,0.0,0,0,0
+5,static,3,5,2,2,6,6,3,6,59.76,0,0,0
+5,adaptive,2,5,1,2,6,6,3,6,63.99,3,7,1

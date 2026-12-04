@@ -1,0 +1,37 @@
+{
+  "baseline_pc1": {
+    "pc2": 0,
+    "pc3": 0,
+    "fileserver": 2,
+    "database": 0,
+    "dns": 2
+  },
+  "observed_pc1": {
+    "pc2": 1,
+    "pc3": 1,
+    "fileserver": 3,
+    "database": 1,
+    "dns": 3
+  },
+  "activity_deltas_pc1": {
+    "pc2": 1,
+    "pc3": 1,
+    "fileserver": 1,
+    "database": 1,
+    "dns": 1
+  },
+  "new_edges": [
+    [
+      "pc1",
+      "database"
+    ],
+    [
+      "pc1",
+      "pc2"
+    ],
+    [
+      "pc1",
+      "pc3"
+    ]
+  ]
+}

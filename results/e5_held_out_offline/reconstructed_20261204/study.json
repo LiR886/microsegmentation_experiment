@@ -1,0 +1,8408 @@
+{
+  "generated_utc": "2026-12-04T18:02:10.935596+00:00",
+  "execution": "offline",
+  "seed": 20261108,
+  "measurements": 125,
+  "reconstruction": "held_out_study.py rewritten 2026-12-04 from the thesis description; the original E5 script was not preserved",
+  "definitions": {
+    "protocol": "rules are built from interval 1 and the allowlist; paths and losses are counted on interval 2",
+    "path": "directed simple path to the target over ports [22, 445, 5985], 2..5 edges, starting at any host",
+    "static": "port rules 445 and 5985 for all hosts",
+    "heuristic": "port rules 22, 445 and 5985 for all hosts",
+    "graph": "exact rules for every risky interval-1 connection on a path pair",
+    "context": "graph rules minus allowlisted connections",
+    "labels": "Flow.kind is used only to score interval 2, never by select()",
+    "target_renaming": "for targets h5 and h3 the names h6 and target are swapped"
+  },
+  "profiles": {
+    "stable": {
+      "target": "h6",
+      "change": "same service connections in both intervals"
+    },
+    "new_diagnostics": {
+      "target": "h5",
+      "change": "interval 2 adds allowed diagnostics on port 445"
+    },
+    "alternate_service": {
+      "target": "h6",
+      "change": "interval 2 changes the port of the first risky link"
+    },
+    "unseen_route": {
+      "target": "h3",
+      "change": "interval 2 adds two new port-445 links absent in interval 1"
+    },
+    "background_route": {
+      "target": "h5",
+      "change": "both intervals have extra links; one allowed link is missing from the allowlist"
+    }
+  },
+  "run_order": [
+    "two_sources/stable/graph",
+    "two_sources/stable/heuristic",
+    "two_sources/stable/none",
+    "two_sources/stable/static",
+    "two_sources/stable/context",
+    "two_sources/background_route/graph",
+    "two_sources/background_route/static",
+    "two_sources/background_route/none",
+    "two_sources/background_route/context",
+    "two_sources/background_route/heuristic",
+    "ssh_chain/alternate_service/none",
+    "ssh_chain/alternate_service/graph",
+    "ssh_chain/alternate_service/static",
+    "ssh_chain/alternate_service/heuristic",
+    "ssh_chain/alternate_service/context",
+    "ssh_chain/background_route/context",
+    "ssh_chain/background_route/graph",
+    "ssh_chain/background_route/heuristic",
+    "ssh_chain/background_route/none",
+    "ssh_chain/background_route/static",
+    "two_sources/alternate_service/heuristic",
+    "two_sources/alternate_service/none",
+    "two_sources/alternate_service/static",
+    "two_sources/alternate_service/context",
+    "two_sources/alternate_service/graph",
+    "ssh_via_h5/alternate_service/none",
+    "ssh_via_h5/alternate_service/heuristic",
+    "ssh_via_h5/alternate_service/graph",
+    "ssh_via_h5/alternate_service/static",
+    "ssh_via_h5/alternate_service/context",
+    "baseline/stable/heuristic",
+    "baseline/stable/graph",
+    "baseline/stable/context",
+    "baseline/stable/none",
+    "baseline/stable/static",
+    "ssh_via_h5/background_route/none",
+    "ssh_via_h5/background_route/heuristic",
+    "ssh_via_h5/background_route/context",
+    "ssh_via_h5/background_route/graph",
+    "ssh_via_h5/background_route/static",
+    "two_sources/unseen_route/graph",
+    "two_sources/unseen_route/heuristic",
+    "two_sources/unseen_route/none",
+    "two_sources/unseen_route/static",
+    "two_sources/unseen_route/context",
+    "baseline/alternate_service/none",
+    "baseline/alternate_service/graph",
+    "baseline/alternate_service/static",
+    "baseline/alternate_service/context",
+    "baseline/alternate_service/heuristic",
+    "ssh_via_h5/new_diagnostics/context",
+    "ssh_via_h5/new_diagnostics/static",
+    "ssh_via_h5/new_diagnostics/none",
+    "ssh_via_h5/new_diagnostics/graph",
+    "ssh_via_h5/new_diagnostics/heuristic",
+    "ssh_chain/new_diagnostics/graph",
+    "ssh_chain/new_diagnostics/heuristic",
+    "ssh_chain/new_diagnostics/none",
+    "ssh_chain/new_diagnostics/context",
+    "ssh_chain/new_diagnostics/static",
+    "two_sources/new_diagnostics/heuristic",
+    "two_sources/new_diagnostics/graph",
+    "two_sources/new_diagnostics/static",
+    "two_sources/new_diagnostics/context",
+    "two_sources/new_diagnostics/none",
+    "baseline/new_diagnostics/none",
+    "baseline/new_diagnostics/static",
+    "baseline/new_diagnostics/heuristic",
+    "baseline/new_diagnostics/context",
+    "baseline/new_diagnostics/graph",
+    "ssh_via_h5/unseen_route/static",
+    "ssh_via_h5/unseen_route/context",
+    "ssh_via_h5/unseen_route/graph",
+    "ssh_via_h5/unseen_route/none",
+    "ssh_via_h5/unseen_route/heuristic",
+    "ssh_chain/stable/none",
+    "ssh_chain/stable/graph",
+    "ssh_chain/stable/context",
+    "ssh_chain/stable/heuristic",
+    "ssh_chain/stable/static",
+    "baseline/background_route/heuristic",
+    "baseline/background_route/context",
+    "baseline/background_route/none",
+    "baseline/background_route/static",
+    "baseline/background_route/graph",
+    "parallel_paths/unseen_route/static",
+    "parallel_paths/unseen_route/context",
+    "parallel_paths/unseen_route/graph",
+    "parallel_paths/unseen_route/none",
+    "parallel_paths/unseen_route/heuristic",
+    "parallel_paths/alternate_service/none",
+    "parallel_paths/alternate_service/heuristic",
+    "parallel_paths/alternate_service/context",
+    "parallel_paths/alternate_service/graph",
+    "parallel_paths/alternate_service/static",
+    "baseline/unseen_route/heuristic",
+    "baseline/unseen_route/context",
+    "baseline/unseen_route/graph",
+    "baseline/unseen_route/none",
+    "baseline/unseen_route/static",
+    "parallel_paths/background_route/context",
+    "parallel_paths/background_route/graph",
+    "parallel_paths/background_route/static",
+    "parallel_paths/background_route/heuristic",
+    "parallel_paths/background_route/none",
+    "ssh_via_h5/stable/context",
+    "ssh_via_h5/stable/heuristic",
+    "ssh_via_h5/stable/none",
+    "ssh_via_h5/stable/static",
+    "ssh_via_h5/stable/graph",
+    "parallel_paths/stable/static",
+    "parallel_paths/stable/none",
+    "parallel_paths/stable/graph",
+    "parallel_paths/stable/heuristic",
+    "parallel_paths/stable/context",
+    "parallel_paths/new_diagnostics/graph",
+    "parallel_paths/new_diagnostics/context",
+    "parallel_paths/new_diagnostics/heuristic",
+    "parallel_paths/new_diagnostics/none",
+    "parallel_paths/new_diagnostics/static",
+    "ssh_chain/unseen_route/none",
+    "ssh_chain/unseen_route/graph",
+    "ssh_chain/unseen_route/context",
+    "ssh_chain/unseen_route/heuristic",
+    "ssh_chain/unseen_route/static"
+  ],
+  "records": [
+    {
+      "scenario": "baseline",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "none",
+      "paths_before": 3,
+      "paths_after": 3,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 4,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "static",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 2,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "heuristic",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 75.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "graph",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 75.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:445",
+        "exact:h3>h6:5985",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "context",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:445",
+        "exact:h3>h6:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "none",
+      "paths_before": 4,
+      "paths_after": 4,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 5,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "static",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 5,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 80.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 2,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "heuristic",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 5,
+      "allowed_blocked": 2,
+      "allowed_preserved_pct": 60.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "graph",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 5,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 80.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:445",
+        "exact:h3>h5:5985",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "context",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 5,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:445",
+        "exact:h3>h5:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "none",
+      "paths_before": 3,
+      "paths_after": 3,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 4,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "static",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "heuristic",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 75.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "graph",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 75.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 2,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:445",
+        "exact:h3>h6:5985",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "context",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 2,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:445",
+        "exact:h3>h6:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "none",
+      "paths_before": 4,
+      "paths_after": 4,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 4,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 0,
+      "new_connections": 2,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "static",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 4,
+      "new_connections": 2,
+      "new_connections_blocked": 2,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "heuristic",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 75.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 5,
+      "new_connections": 2,
+      "new_connections_blocked": 2,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "graph",
+      "paths_before": 4,
+      "paths_after": 1,
+      "path_reduction_pct": 75.0,
+      "allowed_total": 4,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 75.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 3,
+      "new_connections": 2,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h6:445",
+        "exact:h6>h3:5985",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "context",
+      "paths_before": 4,
+      "paths_after": 1,
+      "path_reduction_pct": 75.0,
+      "allowed_total": 4,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 3,
+      "new_connections": 2,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h6:445",
+        "exact:h6>h3:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "none",
+      "paths_before": 6,
+      "paths_after": 6,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 6,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "static",
+      "paths_before": 6,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 6,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 83.333,
+      "unallowed_total": 3,
+      "unallowed_blocked": 2,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "heuristic",
+      "paths_before": 6,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 6,
+      "allowed_blocked": 3,
+      "allowed_preserved_pct": 50.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "graph",
+      "paths_before": 6,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 6,
+      "allowed_blocked": 3,
+      "allowed_preserved_pct": 50.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 6,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:445",
+        "exact:h3>h5:5985",
+        "exact:h4>h2:22",
+        "exact:h2>h4:22",
+        "exact:h4>h3:445"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "baseline",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "context",
+      "paths_before": 6,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 6,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 83.333,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:445",
+        "exact:h3>h5:5985",
+        "exact:h2>h4:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "none",
+      "paths_before": 3,
+      "paths_after": 3,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "static",
+      "paths_before": 3,
+      "paths_after": 3,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "heuristic",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 66.667,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "graph",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 66.667,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:22",
+        "exact:h3>h6:22",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "context",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:22",
+        "exact:h3>h6:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "none",
+      "paths_before": 4,
+      "paths_after": 4,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 4,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "static",
+      "paths_before": 4,
+      "paths_after": 3,
+      "path_reduction_pct": 25.0,
+      "allowed_total": 4,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 75.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "heuristic",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 2,
+      "allowed_preserved_pct": 50.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "graph",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 75.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:22",
+        "exact:h3>h5:22",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "context",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:22",
+        "exact:h3>h5:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "none",
+      "paths_before": 3,
+      "paths_after": 3,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "static",
+      "paths_before": 3,
+      "paths_after": 2,
+      "path_reduction_pct": 33.333,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 1,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "heuristic",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 66.667,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "graph",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 66.667,
+      "unallowed_total": 3,
+      "unallowed_blocked": 2,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:22",
+        "exact:h3>h6:22",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "context",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 2,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:22",
+        "exact:h3>h6:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "none",
+      "paths_before": 4,
+      "paths_after": 4,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 0,
+      "new_connections": 2,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "static",
+      "paths_before": 4,
+      "paths_after": 3,
+      "path_reduction_pct": 25.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 2,
+      "new_connections": 2,
+      "new_connections_blocked": 2,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "heuristic",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 66.667,
+      "unallowed_total": 5,
+      "unallowed_blocked": 5,
+      "new_connections": 2,
+      "new_connections_blocked": 2,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "graph",
+      "paths_before": 4,
+      "paths_after": 1,
+      "path_reduction_pct": 75.0,
+      "allowed_total": 3,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 66.667,
+      "unallowed_total": 5,
+      "unallowed_blocked": 3,
+      "new_connections": 2,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h6:22",
+        "exact:h6>h3:22",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "context",
+      "paths_before": 4,
+      "paths_after": 1,
+      "path_reduction_pct": 75.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 3,
+      "new_connections": 2,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h6:22",
+        "exact:h6>h3:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "none",
+      "paths_before": 6,
+      "paths_after": 6,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 5,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "static",
+      "paths_before": 6,
+      "paths_after": 3,
+      "path_reduction_pct": 50.0,
+      "allowed_total": 5,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 80.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "heuristic",
+      "paths_before": 6,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 5,
+      "allowed_blocked": 3,
+      "allowed_preserved_pct": 40.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "graph",
+      "paths_before": 6,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 5,
+      "allowed_blocked": 3,
+      "allowed_preserved_pct": 40.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 6,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:22",
+        "exact:h3>h5:22",
+        "exact:h4>h2:22",
+        "exact:h2>h4:22",
+        "exact:h4>h3:445"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_chain",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "context",
+      "paths_before": 6,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 5,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 80.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:22",
+        "exact:h3>h5:22",
+        "exact:h2>h4:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "none",
+      "paths_before": 3,
+      "paths_after": 3,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 2,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "static",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 2,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 2,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "heuristic",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 2,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 50.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "graph",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 2,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 50.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h3:22",
+        "exact:h2>h3:445",
+        "exact:h3>h6:5985",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "context",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 2,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "exact:h1>h3:22",
+        "exact:h2>h3:445",
+        "exact:h3>h6:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "none",
+      "paths_before": 4,
+      "paths_after": 4,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "static",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 66.667,
+      "unallowed_total": 3,
+      "unallowed_blocked": 2,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "heuristic",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 2,
+      "allowed_preserved_pct": 33.333,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "graph",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 66.667,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h3:22",
+        "exact:h2>h3:445",
+        "exact:h3>h5:5985",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "context",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "exact:h1>h3:22",
+        "exact:h2>h3:445",
+        "exact:h3>h5:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "none",
+      "paths_before": 3,
+      "paths_after": 3,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 2,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "static",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 2,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "heuristic",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 2,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 50.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "graph",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 2,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 50.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 2,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h3:22",
+        "exact:h2>h3:445",
+        "exact:h3>h6:5985",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "context",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 2,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 2,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "exact:h1>h3:22",
+        "exact:h2>h3:445",
+        "exact:h3>h6:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h3",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "none",
+      "paths_before": 4,
+      "paths_after": 4,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 2,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 0,
+      "new_connections": 2,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "static",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 2,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 4,
+      "new_connections": 2,
+      "new_connections_blocked": 2,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "heuristic",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 2,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 50.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 5,
+      "new_connections": 2,
+      "new_connections_blocked": 2,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "graph",
+      "paths_before": 4,
+      "paths_after": 1,
+      "path_reduction_pct": 75.0,
+      "allowed_total": 2,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 50.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 3,
+      "new_connections": 2,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h6:22",
+        "exact:h2>h6:445",
+        "exact:h6>h3:5985",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "context",
+      "paths_before": 4,
+      "paths_after": 1,
+      "path_reduction_pct": 75.0,
+      "allowed_total": 2,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 3,
+      "new_connections": 2,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "exact:h1>h6:22",
+        "exact:h2>h6:445",
+        "exact:h6>h3:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h6",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "none",
+      "paths_before": 5,
+      "paths_after": 5,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 4,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "static",
+      "paths_before": 5,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 75.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 2,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "heuristic",
+      "paths_before": 5,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 3,
+      "allowed_preserved_pct": 25.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "graph",
+      "paths_before": 5,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 3,
+      "allowed_preserved_pct": 25.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 6,
+      "rules": [
+        "exact:h1>h3:22",
+        "exact:h2>h3:445",
+        "exact:h3>h5:5985",
+        "exact:h4>h2:22",
+        "exact:h2>h4:22",
+        "exact:h4>h3:445"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "two_sources",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "context",
+      "paths_before": 5,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 75.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h3:22",
+        "exact:h2>h3:445",
+        "exact:h3>h5:5985",
+        "exact:h2>h4:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "none",
+      "paths_before": 3,
+      "paths_after": 3,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h6"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h6"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "static",
+      "paths_before": 3,
+      "paths_after": 3,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h6"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h6"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "heuristic",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 66.667,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "graph",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 66.667,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h5:22",
+        "exact:h5>h6:22",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "context",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h5:22",
+        "exact:h5>h6:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "none",
+      "paths_before": 3,
+      "paths_after": 3,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 4,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h5"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h5"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "static",
+      "paths_before": 3,
+      "paths_after": 3,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 4,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 75.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h5"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h5"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "heuristic",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 2,
+      "allowed_preserved_pct": 50.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "graph",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 75.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h6:22",
+        "exact:h6>h5:22",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "context",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h6:22",
+        "exact:h6>h5:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "none",
+      "paths_before": 3,
+      "paths_after": 3,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h6"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h6"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "static",
+      "paths_before": 3,
+      "paths_after": 2,
+      "path_reduction_pct": 33.333,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 1,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h6"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h6"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "heuristic",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 66.667,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "graph",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 66.667,
+      "unallowed_total": 3,
+      "unallowed_blocked": 2,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h5:22",
+        "exact:h5>h6:22",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "context",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 2,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h5:22",
+        "exact:h5>h6:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h5",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "none",
+      "paths_before": 4,
+      "paths_after": 4,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 0,
+      "new_connections": 2,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "static",
+      "paths_before": 4,
+      "paths_after": 3,
+      "path_reduction_pct": 25.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 2,
+      "new_connections": 2,
+      "new_connections_blocked": 2,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h3"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "heuristic",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 66.667,
+      "unallowed_total": 5,
+      "unallowed_blocked": 5,
+      "new_connections": 2,
+      "new_connections_blocked": 2,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "graph",
+      "paths_before": 4,
+      "paths_after": 1,
+      "path_reduction_pct": 75.0,
+      "allowed_total": 3,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 66.667,
+      "unallowed_total": 5,
+      "unallowed_blocked": 3,
+      "new_connections": 2,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h5:22",
+        "exact:h5>h3:22",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h3"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "context",
+      "paths_before": 4,
+      "paths_after": 1,
+      "path_reduction_pct": 75.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 3,
+      "new_connections": 2,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h5:22",
+        "exact:h5>h3:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h2",
+          "h5",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h5",
+          "h3"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "none",
+      "paths_before": 3,
+      "paths_after": 3,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 5,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h5"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h5"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "static",
+      "paths_before": 3,
+      "paths_after": 3,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 5,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 80.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 0,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h5"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h5"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "heuristic",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 5,
+      "allowed_blocked": 3,
+      "allowed_preserved_pct": 40.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "graph",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 5,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 80.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 4,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h6:22",
+        "exact:h6>h5:22",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "ssh_via_h5",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "context",
+      "paths_before": 3,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 5,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 3,
+      "unallowed_blocked": 3,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h6:22",
+        "exact:h6>h5:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h6",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "none",
+      "paths_before": 4,
+      "paths_after": 4,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 2,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 0,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h1",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h1",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "static",
+      "paths_before": 4,
+      "paths_after": 1,
+      "path_reduction_pct": 75.0,
+      "allowed_total": 2,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 2,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h1",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h5",
+          "h6"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "heuristic",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 2,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 50.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 5,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h1",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "graph",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 2,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 50.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 5,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 6,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:445",
+        "exact:h3>h6:5985",
+        "exact:h1>h5:22",
+        "exact:h5>h6:22",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h1",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h1",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "stable",
+      "target": "h6",
+      "mode": "context",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 2,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 5,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 5,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:445",
+        "exact:h3>h6:5985",
+        "exact:h1>h5:22",
+        "exact:h5>h6:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h1",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h1",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "none",
+      "paths_before": 5,
+      "paths_after": 5,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 0,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "static",
+      "paths_before": 5,
+      "paths_after": 1,
+      "path_reduction_pct": 80.0,
+      "allowed_total": 3,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 66.667,
+      "unallowed_total": 5,
+      "unallowed_blocked": 2,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h6",
+          "h5"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "heuristic",
+      "paths_before": 5,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 2,
+      "allowed_preserved_pct": 33.333,
+      "unallowed_total": 5,
+      "unallowed_blocked": 5,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "graph",
+      "paths_before": 5,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 66.667,
+      "unallowed_total": 5,
+      "unallowed_blocked": 5,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 6,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:445",
+        "exact:h3>h5:5985",
+        "exact:h1>h6:22",
+        "exact:h6>h5:22",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "new_diagnostics",
+      "target": "h5",
+      "mode": "context",
+      "paths_before": 5,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 3,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 5,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 5,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:445",
+        "exact:h3>h5:5985",
+        "exact:h1>h6:22",
+        "exact:h6>h5:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "none",
+      "paths_before": 4,
+      "paths_after": 4,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 2,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 0,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h1",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h1",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "static",
+      "paths_before": 4,
+      "paths_after": 1,
+      "path_reduction_pct": 75.0,
+      "allowed_total": 2,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 3,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h1",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h5",
+          "h6"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "heuristic",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 2,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 50.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 5,
+      "new_connections": 1,
+      "new_connections_blocked": 1,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h1",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "graph",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 2,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 50.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 4,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 6,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:445",
+        "exact:h3>h6:5985",
+        "exact:h1>h5:22",
+        "exact:h5>h6:22",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h1",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h1",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "alternate_service",
+      "target": "h6",
+      "mode": "context",
+      "paths_before": 4,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 2,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 4,
+      "new_connections": 1,
+      "new_connections_blocked": 0,
+      "rule_count": 5,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:445",
+        "exact:h3>h6:5985",
+        "exact:h1>h5:22",
+        "exact:h5>h6:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h1",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h1",
+          "h5",
+          "h6"
+        ],
+        [
+          "h2",
+          "h3",
+          "h6"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h6"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "none",
+      "paths_before": 5,
+      "paths_after": 5,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 2,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 7,
+      "unallowed_blocked": 0,
+      "new_connections": 2,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h1",
+          "h5",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h1",
+          "h5",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "static",
+      "paths_before": 5,
+      "paths_after": 1,
+      "path_reduction_pct": 80.0,
+      "allowed_total": 2,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 7,
+      "unallowed_blocked": 4,
+      "new_connections": 2,
+      "new_connections_blocked": 2,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h1",
+          "h5",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h5",
+          "h3"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "heuristic",
+      "paths_before": 5,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 2,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 50.0,
+      "unallowed_total": 7,
+      "unallowed_blocked": 7,
+      "new_connections": 2,
+      "new_connections_blocked": 2,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h1",
+          "h5",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "graph",
+      "paths_before": 5,
+      "paths_after": 1,
+      "path_reduction_pct": 80.0,
+      "allowed_total": 2,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 50.0,
+      "unallowed_total": 7,
+      "unallowed_blocked": 5,
+      "new_connections": 2,
+      "new_connections_blocked": 0,
+      "rule_count": 6,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h6:445",
+        "exact:h6>h3:5985",
+        "exact:h1>h5:22",
+        "exact:h5>h3:22",
+        "exact:h4>h2:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h1",
+          "h5",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h1",
+          "h5",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "unseen_route",
+      "target": "h3",
+      "mode": "context",
+      "paths_before": 5,
+      "paths_after": 1,
+      "path_reduction_pct": 80.0,
+      "allowed_total": 2,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 7,
+      "unallowed_blocked": 5,
+      "new_connections": 2,
+      "new_connections_blocked": 0,
+      "rule_count": 5,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h6:445",
+        "exact:h6>h3:5985",
+        "exact:h1>h5:22",
+        "exact:h5>h3:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h1",
+          "h5",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h4",
+          "h5",
+          "h3"
+        ]
+      ],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h1",
+          "h5",
+          "h3"
+        ],
+        [
+          "h2",
+          "h6",
+          "h3"
+        ],
+        [
+          "h4",
+          "h2",
+          "h6",
+          "h3"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "none",
+      "paths_before": 7,
+      "paths_after": 7,
+      "path_reduction_pct": 0.0,
+      "allowed_total": 4,
+      "allowed_blocked": 0,
+      "allowed_preserved_pct": 100.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 0,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 0,
+      "rules": [],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "static",
+      "paths_before": 7,
+      "paths_after": 1,
+      "path_reduction_pct": 85.714,
+      "allowed_total": 4,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 75.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 2,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 2,
+      "rules": [
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [
+        [
+          "h1",
+          "h6",
+          "h5"
+        ]
+      ],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "heuristic",
+      "paths_before": 7,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 3,
+      "allowed_preserved_pct": 25.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 5,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 3,
+      "rules": [
+        "port:22",
+        "port:445",
+        "port:5985"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "graph",
+      "paths_before": 7,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 3,
+      "allowed_preserved_pct": 25.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 5,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 8,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:445",
+        "exact:h3>h5:5985",
+        "exact:h1>h6:22",
+        "exact:h6>h5:22",
+        "exact:h4>h2:22",
+        "exact:h2>h4:22",
+        "exact:h4>h3:445"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    },
+    {
+      "scenario": "parallel_paths",
+      "profile": "background_route",
+      "target": "h5",
+      "mode": "context",
+      "paths_before": 7,
+      "paths_after": 0,
+      "path_reduction_pct": 100.0,
+      "allowed_total": 4,
+      "allowed_blocked": 1,
+      "allowed_preserved_pct": 75.0,
+      "unallowed_total": 5,
+      "unallowed_blocked": 5,
+      "new_connections": 0,
+      "new_connections_blocked": 0,
+      "rule_count": 6,
+      "rules": [
+        "exact:h1>h2:22",
+        "exact:h2>h3:445",
+        "exact:h3>h5:5985",
+        "exact:h1>h6:22",
+        "exact:h6>h5:22",
+        "exact:h2>h4:22"
+      ],
+      "paths_pre": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "paths_post": [],
+      "policy_paths_interval1": [
+        [
+          "h1",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h1",
+          "h6",
+          "h5"
+        ],
+        [
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h2",
+          "h4",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h2",
+          "h3",
+          "h5"
+        ],
+        [
+          "h4",
+          "h3",
+          "h5"
+        ]
+      ],
+      "execution": "offline",
+      "drop_packets": null,
+      "policy_ms": null
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+src,dst,port,label
+h1,h2,22,synthetic
+h2,h3,445,synthetic
+h3,h6,5985,synthetic
+h4,h2,22,synthetic
+h4,h5,8080,synthetic
+h1,h5,8080,synthetic
+h5,h6,8080,synthetic
+h1,h5,22,synthetic
+h5,h6,22,synthetic

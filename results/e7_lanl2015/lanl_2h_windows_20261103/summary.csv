@@ -1,0 +1,6 @@
+mode,windows,total_paths_before,total_paths_after,path_reduction_pct,path_windows_censored,blocked_tcp_flows,total_tcp_flows,blocked_flow_pct,redteam_auth_events_in_windows,events_with_exact_pair_rule
+none,4,4,4,0.0,0,0,554601,0.0,9,0
+static,4,4,4,0.0,0,138653,554601,25.0,9,0
+heuristic,4,4,0,100.0,0,1228,554601,0.22,9,9
+graph,4,4,0,100.0,0,1228,554601,0.22,9,0
+context,4,4,0,100.0,0,36,554601,0.01,9,0

@@ -1,0 +1,27 @@
+# службові файли Python
+__pycache__/
+*.pyc
+.venv/
+*.log
+
+# службові файли macOS
+.DS_Store
+
+# оригінальні архіви: їх вміст уже розкладено в src і results
+archive/
+
+# нові локальні запуски живої серії (готові результати лежать у results/)
+src/e9_live_tcp_study/results/*
+!src/e9_live_tcp_study/results/.gitkeep
+
+# набори даних завантажуються окремо, див. data/README.md
+data/*
+!data/README.md
+*.pcap_ISCX.csv
+*.crdownload
+
+# нові локальні запуски дослідів Е1, Е4...Е7 (готові результати лежать у results/)
+src/e4_e7_e8_mininet_tcp_lanl/results*/
+src/e6_cicids2017_temporal/results*/
+src/e1_openflow_priority/results*/
+src/e5_held_out_study/results*/

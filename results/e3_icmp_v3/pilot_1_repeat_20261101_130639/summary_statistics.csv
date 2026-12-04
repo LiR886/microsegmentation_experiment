@@ -1,0 +1,13 @@
+scenario,mode,runs,pc1_direct_reachable_mean,pc1_direct_reachable_sample_sd,pc1_critical_reachable_mean,pc1_critical_reachable_sample_sd,approved_services_pass_mean,approved_services_pass_sample_sd,policy_install_ms_mean,policy_install_ms_sample_sd
+normal_activity,none,1,5.0,,2.0,,6.0,,0.0,
+normal_activity,static,1,3.0,,2.0,,6.0,,60.1,
+normal_activity,adaptive,1,5.0,,2.0,,6.0,,0.0,
+benign_diagnostics,none,1,5.0,,2.0,,6.0,,0.0,
+benign_diagnostics,static,1,3.0,,2.0,,6.0,,60.78,
+benign_diagnostics,adaptive,1,2.0,,1.0,,6.0,,64.53,
+lateral_chain,none,1,5.0,,2.0,,6.0,,0.0,
+lateral_chain,static,1,3.0,,2.0,,6.0,,60.13,
+lateral_chain,adaptive,1,5.0,,2.0,,6.0,,0.0,
+critical_access,none,1,5.0,,2.0,,6.0,,0.0,
+critical_access,static,1,3.0,,2.0,,6.0,,60.35,
+critical_access,adaptive,1,2.0,,1.0,,6.0,,64.78,

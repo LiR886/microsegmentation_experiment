@@ -1,0 +1,11 @@
+{
+  "adaptive_runs": 20,
+  "TP": 5,
+  "FP": 5,
+  "TN": 5,
+  "FN": 5,
+  "scenario_detection_rate_TPR": 0.5,
+  "scenario_false_positive_rate_FPR": 0.5,
+  "scenario_precision": 0.5,
+  "scenario_specificity_TNR": 0.5
+}

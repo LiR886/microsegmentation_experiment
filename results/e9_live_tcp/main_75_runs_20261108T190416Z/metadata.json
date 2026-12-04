@@ -1,0 +1,47 @@
+{
+  "generated_utc": "2026-11-08T19:04:16.300527+00:00",
+  "type": "controlled six-host Mininet/OVS TCP synthetic stub study",
+  "is_real_ransomware": false,
+  "is_caldera_operation": false,
+  "is_lanl_packet_replay": false,
+  "oracle_alerted_source": "h1",
+  "critical_target": "h6",
+  "cutoff_hops": 4,
+  "training": "explicit scenario historical edges; no future evaluation access",
+  "context": "explicit synthetic known allowlist (may intentionally be incomplete)",
+  "labels": "authorized/unapproved assigned independently for evaluation, not real incident labels",
+  "methods": {
+    "none": "permit all observed probe triples",
+    "static": "block every TCP 445 and 5985 destination regardless of pair",
+    "heuristic": "block alerted h1 source on TCP 22/445/5985",
+    "graph": "minimum unweighted directed host-pair cut in training risky-service graph",
+    "context": "weighted directed host-pair cut, penalty 1000 on declared authorized pairs"
+  },
+  "scenarios": [
+    "chain",
+    "parallel",
+    "unseen_route",
+    "shared_bottleneck",
+    "incomplete_allowlist"
+  ],
+  "modes": [
+    "none",
+    "static",
+    "heuristic",
+    "graph",
+    "context"
+  ],
+  "repeats": 3,
+  "seed": 20261108,
+  "measurement": "TCP OPEN/BLOCKED and switch DROP counters; policy_ms is rule install-call duration, NOT alert-to-enforcement",
+  "limitations": [
+    "All traces, permissions, and services are synthetic, not real lateral movement",
+    "No real SSH, SMB, WinRM protocol emulation",
+    "Repeated runs on one VM are not independent network environments",
+    "Short static aggregate paths are not ordered attack trajectories",
+    "Five synthetic scenarios are not representative prevalence estimates"
+  ],
+  "completed_trials": 75,
+  "expected_trials": 75,
+  "complete": true
+}

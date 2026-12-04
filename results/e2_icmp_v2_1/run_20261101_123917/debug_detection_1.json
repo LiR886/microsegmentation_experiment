@@ -1,0 +1,61 @@
+{
+  "baseline_pc1": {
+    "pc2": 0,
+    "pc3": 0,
+    "fileserver": 0,
+    "database": 0,
+    "dns": 0
+  },
+  "observed_pc1": {
+    "pc2": 1,
+    "pc3": 1,
+    "fileserver": 1,
+    "database": 1,
+    "dns": 1
+  },
+  "activity_deltas_pc1": {
+    "pc2": 1,
+    "pc3": 1,
+    "fileserver": 1,
+    "database": 1,
+    "dns": 1
+  },
+  "new_edges": [
+    [
+      "pc1",
+      "database"
+    ],
+    [
+      "pc1",
+      "dns"
+    ],
+    [
+      "pc1",
+      "fileserver"
+    ],
+    [
+      "pc1",
+      "pc2"
+    ],
+    [
+      "pc1",
+      "pc3"
+    ],
+    [
+      "pc2",
+      "dns"
+    ],
+    [
+      "pc2",
+      "fileserver"
+    ],
+    [
+      "pc3",
+      "database"
+    ],
+    [
+      "pc3",
+      "dns"
+    ]
+  ]
+}

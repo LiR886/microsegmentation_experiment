@@ -1,0 +1,5 @@
+networkx>=2.8,<4
+# для досліду Е6 (src/e6_cicids2017_temporal)
+pandas
+# для графіків досліду Е6 і серії v3 (src/e3_icmp_heuristic_v3/plot_results.py)
+matplotlib

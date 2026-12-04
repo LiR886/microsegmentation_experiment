@@ -1,0 +1,81 @@
+{
+  "generated": "2026-11-03T20:14:18.055333+00:00",
+  "description": "Live Mininet/OVS enforcement of a LANL-derived policy on synthetic TCP stubs",
+  "not_true_lanl_packet_replay": true,
+  "original_host_mapping": {
+    "C17693": "h1",
+    "C5074": "h2",
+    "C1707": "h3",
+    "C5332": "h4",
+    "C5721": "h6"
+  },
+  "evaluated_pairs": [
+    {
+      "lanl_original": [
+        "C17693",
+        "C5074",
+        "N2273"
+      ],
+      "lab_pair": [
+        "h1",
+        "h2",
+        22
+      ],
+      "policy_drop": true,
+      "before": "OPEN",
+      "after": "BLOCKED"
+    },
+    {
+      "lanl_original": [
+        "C5074",
+        "C1707",
+        "N13"
+      ],
+      "lab_pair": [
+        "h2",
+        "h3",
+        445
+      ],
+      "policy_drop": false,
+      "before": "OPEN",
+      "after": "OPEN"
+    },
+    {
+      "lanl_original": [
+        "C1707",
+        "C5332",
+        "N12000"
+      ],
+      "lab_pair": [
+        "h3",
+        "h4",
+        5985
+      ],
+      "policy_drop": false,
+      "before": "OPEN",
+      "after": "OPEN"
+    },
+    {
+      "lanl_original": [
+        "C5332",
+        "C5721",
+        "445"
+      ],
+      "lab_pair": [
+        "h4",
+        "h6",
+        8080
+      ],
+      "policy_drop": false,
+      "before": "OPEN",
+      "after": "OPEN"
+    }
+  ],
+  "drop_flow_counters": [
+    {
+      "packets": 3,
+      "raw": "cookie=0x0, duration=0.791s, table=0, n_packets=3, n_bytes=206, priority=2000,tcp,nw_src=10.77.0.1,nw_dst=10.77.0.2,tp_dst=22 actions=drop"
+    }
+  ],
+  "confirmed_drop_packets": 3
+}

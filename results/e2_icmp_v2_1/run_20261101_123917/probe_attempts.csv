@@ -1,0 +1,10 @@
+repeat,mode,source,destination,ping_reached
+1,none,pc1,pc2,1
+1,none,pc1,pc3,1
+1,none,pc1,database,1
+1,static,pc1,pc2,0
+1,static,pc1,pc3,0
+1,static,pc1,database,1
+1,adaptive,pc1,pc2,1
+1,adaptive,pc1,pc3,1
+1,adaptive,pc1,database,1

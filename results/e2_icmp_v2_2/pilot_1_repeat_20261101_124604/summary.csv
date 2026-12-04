@@ -1,0 +1,4 @@
+repeat,mode,direct_reachable_hosts,total_other_hosts,direct_reachable_critical_services,total_critical_services,legitimate_services_pass,legitimate_services_total,denied_host_pairs,installed_drop_rules,policy_install_ms,graph_new_edges,pc1_risk_score,heuristic_triggered
+1,none,5,5,2,2,6,6,0,0,0.0,0,0,0
+1,static,3,5,2,2,6,6,3,6,58.39,0,0,0
+1,adaptive,2,5,1,2,6,6,3,6,64.29,3,7,1

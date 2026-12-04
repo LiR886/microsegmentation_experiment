@@ -1,0 +1,152 @@
+{
+  "database->dns": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "database->fileserver": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "database->pc1": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "database->pc2": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "database->pc3": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "dns->database": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "dns->fileserver": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "dns->pc1": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "dns->pc2": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "dns->pc3": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "fileserver->database": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "fileserver->dns": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "fileserver->pc1": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "fileserver->pc2": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "fileserver->pc3": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "pc1->database": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "pc1->dns": {
+    "baseline": 2,
+    "observed": 3,
+    "delta": 1
+  },
+  "pc1->fileserver": {
+    "baseline": 2,
+    "observed": 3,
+    "delta": 1
+  },
+  "pc1->pc2": {
+    "baseline": 0,
+    "observed": 2,
+    "delta": 2
+  },
+  "pc1->pc3": {
+    "baseline": 0,
+    "observed": 1,
+    "delta": 1
+  },
+  "pc2->database": {
+    "baseline": 0,
+    "observed": 2,
+    "delta": 2
+  },
+  "pc2->dns": {
+    "baseline": 2,
+    "observed": 3,
+    "delta": 1
+  },
+  "pc2->fileserver": {
+    "baseline": 2,
+    "observed": 3,
+    "delta": 1
+  },
+  "pc2->pc1": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "pc2->pc3": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "pc3->database": {
+    "baseline": 2,
+    "observed": 3,
+    "delta": 1
+  },
+  "pc3->dns": {
+    "baseline": 2,
+    "observed": 3,
+    "delta": 1
+  },
+  "pc3->fileserver": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "pc3->pc1": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  },
+  "pc3->pc2": {
+    "baseline": 0,
+    "observed": 0,
+    "delta": 0
+  }
+}

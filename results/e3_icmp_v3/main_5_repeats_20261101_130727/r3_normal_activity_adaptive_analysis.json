@@ -1,0 +1,35 @@
+{
+  "scenario_label": "benign",
+  "new_edges": [],
+  "graph_findings": [
+    {
+      "source": "pc1",
+      "novel_targets": [],
+      "novel_count": 0,
+      "workstation_target_count": 0,
+      "critical_target_count": 0,
+      "risk_score": 0,
+      "triggered": false
+    },
+    {
+      "source": "pc2",
+      "novel_targets": [],
+      "novel_count": 0,
+      "workstation_target_count": 0,
+      "critical_target_count": 0,
+      "risk_score": 0,
+      "triggered": false
+    },
+    {
+      "source": "pc3",
+      "novel_targets": [],
+      "novel_count": 0,
+      "workstation_target_count": 0,
+      "critical_target_count": 0,
+      "risk_score": 0,
+      "triggered": false
+    }
+  ],
+  "denied_pairs": [],
+  "note": "Graph edges reflect ICMP echo requests, not proven compromise."
+}

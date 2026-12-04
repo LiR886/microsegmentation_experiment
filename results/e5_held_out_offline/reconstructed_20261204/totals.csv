@@ -1,0 +1,6 @@
+mode,combinations,paths_before,paths_after,allowed_total,allowed_blocked,unallowed_total,unallowed_blocked,new_connections,new_connections_blocked,rule_count
+none,25,100,100,85,0,95,0,20,0,0
+static,25,100,33,85,10,95,45,20,20,50
+heuristic,25,100,0,85,40,95,95,20,20,75
+graph,25,100,5,85,33,95,80,20,0,118
+context,25,100,5,85,4,95,80,20,0,89

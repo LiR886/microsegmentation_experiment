@@ -1,0 +1,40 @@
+{
+  "dataset_path_name": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+  "sha256": "d74238e054023c8bd4d8056650463cadb25c100fb0e26ebd4272c07b5c022c4b",
+  "records": 288602,
+  "class_counts": {
+    "BENIGN": 288566,
+    "Infiltration": 36
+  },
+  "first_label_time_as_stored": "2017-07-06 02:19:00",
+  "last_time_as_stored": "2017-07-06 05:04:00",
+  "source": "192.168.10.8",
+  "target": "192.168.10.3",
+  "risk_ports": [
+    21,
+    22,
+    135,
+    139,
+    445,
+    3389,
+    5985
+  ],
+  "static_block_ports": [
+    445,
+    3389,
+    5985
+  ],
+  "local_subnet": "192.168.10.0/24",
+  "tcp_internal_risk_service_rows": 3820,
+  "pre_alert_risk_rows": 642,
+  "post_alert_risk_rows": 3178,
+  "dataset_only_counterfactual": true,
+  "policy_uses_later_attack_labels": false,
+  "windows": [
+    10,
+    15,
+    20,
+    30
+  ],
+  "interpretation": "host-to-host graph path is potential sequential access, not proof of real compromise"
+}
