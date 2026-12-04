@@ -617,3 +617,9 @@ Master_Thesis_Results,,"не скопійовано: копія masterTestProd/M
 ,results/e5_held_out_offline/reconstructed_20261204/study.json,отримано запуском відновленого held_out_study.py --offline --seed 20261108
 ,results/e5_held_out_offline/reconstructed_20261204/summary.csv,отримано запуском відновленого held_out_study.py --offline --seed 20261108
 ,results/e5_held_out_offline/reconstructed_20261204/totals.csv,отримано запуском відновленого held_out_study.py --offline --seed 20261108
+Ubuntu: src/e1_openflow_priority/results/20261204T191731Z_e1_priority/e1_result.json,results/e1_openflow_priority/live_20261204T191731Z/e1_result.json,"запуск у Mininet 04.12.2026, скопійовано з live_results"
+Ubuntu: src/e1_openflow_priority/results/20261204T191731Z_e1_priority/experiment_01_flows.txt,results/e1_openflow_priority/live_20261204T191731Z/experiment_01_flows.txt,"запуск у Mininet 04.12.2026, скопійовано з live_results"
+Ubuntu: src/e5_held_out_study/results/held_out_live/pairs.csv,results/e5_held_out_live/live_20261204T192911Z/pairs.csv,"запуск у Mininet 04.12.2026, скопійовано з live_results"
+Ubuntu: src/e5_held_out_study/results/held_out_live/study.json,results/e5_held_out_live/live_20261204T192911Z/study.json,"запуск у Mininet 04.12.2026, скопійовано з live_results"
+Ubuntu: src/e5_held_out_study/results/held_out_live/summary.csv,results/e5_held_out_live/live_20261204T192911Z/summary.csv,"запуск у Mininet 04.12.2026, скопійовано з live_results"
+Ubuntu: src/e5_held_out_study/results/held_out_live/totals.csv,results/e5_held_out_live/live_20261204T192911Z/totals.csv,"запуск у Mininet 04.12.2026, скопійовано з live_results"

@@ -1,0 +1,34 @@
+{
+  "generated_utc": "2026-12-04T19:17:36.924493+00:00",
+  "hosts": {
+    "pc1": "10.0.0.11",
+    "fileserver": "10.0.0.20",
+    "dns": "10.0.0.53"
+  },
+  "rules": [
+    "priority=300,ip,nw_src=10.0.0.11,actions=drop",
+    "priority=300,ip,nw_dst=10.0.0.11,actions=drop",
+    "priority=500,ip,nw_src=10.0.0.11,nw_dst=10.0.0.53,actions=NORMAL",
+    "priority=500,ip,nw_src=10.0.0.53,nw_dst=10.0.0.11,actions=NORMAL"
+  ],
+  "probes": {
+    "pc1->dns": 2,
+    "pc1->fileserver": 4
+  },
+  "allow_packets_pc1_to_dns": 2,
+  "allow_packets_dns_to_pc1": 2,
+  "drop_packets": 4,
+  "drop_bytes": 392,
+  "ping_received": {
+    "dns": 2,
+    "fileserver": 0
+  },
+  "checks": {
+    "exception_requests_passed": true,
+    "exception_replies_passed": true,
+    "exception_ping_ok": true,
+    "other_ping_blocked": true,
+    "drop_counted_blocked_requests": true
+  },
+  "exception_has_precedence": true
+}

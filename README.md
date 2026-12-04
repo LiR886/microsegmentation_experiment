@@ -8,11 +8,11 @@ The prototype builds a graph of connections between hosts, selects blocking rule
 
 | Experiment | What it tests | Code | Results |
 |---|---|---|---|
-| E1 | OpenFlow rule priorities: can a general DROP and an exact exception coexist in one table | `src/e1_openflow_priority` (reconstructed code, see below) | produced after a run in Mininet |
+| E1 | OpenFlow rule priorities: can a general DROP and an exact exception coexist in one table | `src/e1_openflow_priority` (reconstructed code, see below) | `results/e1_openflow_priority/live_20261204T191731Z` |
 | E2 | v2 ICMP series: does the adaptive mode restrict access without breaking allowed traffic (versions v2, v2.1, v2.2) | `src/e2_icmp_prototype_v2`, `src/e2_icmp_prototype_v2_1`, `src/e2_icmp_prototype_v2_2` | `results/e2_icmp_v2`, `results/e2_icmp_v2_1`, `results/e2_icmp_v2_2` |
 | E3 | v3 ICMP series: detection quality of the heuristic, 4 scenarios × 3 modes × 5 repeats | `src/e3_icmp_heuristic_v3` | `results/e3_icmp_v3` |
 | E4 | exact rules on TCP: risky chain h1 → h2 → h3 → h6 (ports 22, 445, 5985) and allowed connection h4 → h2 | `src/e4_e7_e8_mininet_tcp_lanl` (`experiment_ch4.py`, `probe.py`) | screenshots `docs/screenshots/e4_tcp_caldera_20261101` |
-| E5 | offline series: 5 modes on 25 combinations | `src/e5_held_out_study` (reconstructed code, see below) | `results/e5_held_out_offline/reconstructed_20261204` |
+| E5 | offline series: 5 modes on 25 combinations | `src/e5_held_out_study` (reconstructed code, see below) | `results/e5_held_out_offline/reconstructed_20261204`, live run `results/e5_held_out_live/live_20261204T192911Z` |
 | E6 | CICIDS2017: policy modes in 15-minute windows after the infiltration alert | `src/e6_cicids2017_temporal` | `results/e6_cicids2017` |
 | E7 | LANL 2015: policy modes on events of a large enterprise network | `src/e4_e7_e8_mininet_tcp_lanl` (`lanl_pipeline.py`) | `results/e7_lanl2015`, photos `docs/photos/e7_lanl_pipeline_20261103` |
 | E8 | replay of a rule derived from LANL 2015 data in the switch | `src/e4_e7_e8_mininet_tcp_lanl` (`lanl_mininet_replay.py`) | `results/e8_lanl_replay`, photos `docs/photos/e8_lanl_ovs_replay_20261103` |
@@ -23,7 +23,8 @@ For E4 only screenshots were preserved: there is no separate results file for th
 **Reconstructed code for E1 and E5.** The original files of experiments E1 and E5 were not preserved. The code for these experiments was rewritten on 2026-12-04 from the method description in the thesis; this is stated in the README and in the code of both folders:
 
 - `src/e5_held_out_study/held_out_study.py` reproduces the offline series. Running it produced the files in `results/e5_held_out_offline/reconstructed_20261204`, which match Tables 3.4, 3.5 and B.1 of the thesis in all 25 combinations. The thesis does not name the exact extra links of the traffic profiles, so they were chosen from the profile descriptions and Table B.1 (details in the folder README).
-- `src/e1_openflow_priority/priority_check.py` repeats the priority check. The repository contains no results for it yet, because the script needs Mininet and has not been run.
+- The same code was run in live mode in Mininet with Open vSwitch on 2026-12-04 (`results/e5_held_out_live/live_20261204T192911Z`): all 125 measurements are identical to the offline series, and the DROP counters are non-zero in all 98 measurements where the rules blocked connections.
+- `src/e1_openflow_priority/priority_check.py` repeats the priority check. It was run in Mininet on 2026-12-04 (`results/e1_openflow_priority/live_20261204T191731Z`): each allow rule with priority 500 passed 2 packets, and the DROP rule with priority 300 dropped 4 packets (392 bytes), as reported in the thesis.
 
 ## Repository layout
 
@@ -40,11 +41,13 @@ src/                              prototype code by experiment
   e6_cicids2017_temporal/         temporal evaluation of policy modes on CICIDS2017
   e9_live_tcp_study/              live TCP series, MITRE Caldera scenarios (prepared only)
 results/                          primary results
+  e1_openflow_priority/           priority check run in Mininet (2026-12-04)
   e2_icmp_v2/                     single run
   e2_icmp_v2_1/                   single run
   e2_icmp_v2_2/                   pilot run (1 repeat) and main run (5 repeats)
   e3_icmp_v3/                     pilot run (1 repeat) and main run (5 repeats)
   e5_held_out_offline/            125 measurements of the offline series, produced by the reconstructed code
+  e5_held_out_live/               the same 125 measurements in live mode in Mininet/OVS (2026-12-04)
   e6_cicids2017/                  target 192.168.10.50, target 192.168.10.3, target 192.168.10.50 with paths limited to 3 hops
   e7_lanl2015/                    2 hours of LANL events in 30-minute windows, manifest for E8
   e8_lanl_replay/                 report of the LANL rule replay in Open vSwitch

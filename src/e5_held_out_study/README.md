@@ -39,7 +39,7 @@ sudo mn -c
 sudo python3 held_out_study.py --confirm-isolated --scenario baseline --output results/held_out_live_baseline
 ```
 
-The live mode has been checked only by a test with replaced switch calls; the reconstructed code has not been run in Mininet yet.
+The live mode was run in Mininet with Open vSwitch on 2026-12-04 (`results/e5_held_out_live/live_20261204T192911Z`): all 125 measurements match the offline series, and the DROP counters are non-zero in all 98 measurements where the rules blocked connections.
 
 ## Result files
 

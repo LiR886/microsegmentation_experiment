@@ -1,6 +1,6 @@
 # E1. OpenFlow rule priorities
 
-> **Reconstructed code.** The original snapshot `experiment_01_flows.txt` and the commands of experiment E1 were not preserved. This script was written on 2026-12-04 to repeat the check from section 3.1 of the thesis. The repository contains no results for it: they appear only after the script is run in Mininet.
+> **Reconstructed code.** The original snapshot `experiment_01_flows.txt` and the commands of experiment E1 were not preserved. This script was written on 2026-12-04 to repeat the check from section 3.1 of the thesis. It was run in Mininet on 2026-12-04; the results are in `results/e1_openflow_priority/live_20261204T191731Z` (2 packets through each allow rule, 4 packets and 392 bytes dropped by the DROP rule).
 
 ## What it tests
 

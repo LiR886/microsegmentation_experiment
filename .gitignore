@@ -25,3 +25,6 @@ src/e4_e7_e8_mininet_tcp_lanl/results*/
 src/e6_cicids2017_temporal/results*/
 src/e1_openflow_priority/results*/
 src/e5_held_out_study/results*/
+
+# local upload folder; its files are copied to results/
+live_results/
